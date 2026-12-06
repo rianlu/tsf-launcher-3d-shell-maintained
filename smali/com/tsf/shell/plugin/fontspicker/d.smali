@@ -137,16 +137,32 @@
 
     .line 36
     :cond_1
-    sget-object v0, Landroid/graphics/Typeface;->DEFAULT:Landroid/graphics/Typeface;
+    invoke-static {p1}, Lcom/tsf/shell/compat/FontImportCompat;->getCachedPreviewTypeface(Ljava/lang/Object;)Landroid/graphics/Typeface;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_2
+
+    invoke-static {p1, p2}, Lcom/tsf/shell/plugin/fontspicker/d;->b(Lcom/tsf/shell/plugin/fontspicker/a$a;Landroid/widget/TextView;)Z
+
+    const/4 v1, 0x0
+
+    invoke-virtual {p2, v1}, Landroid/widget/TextView;->setTag(Ljava/lang/Object;)V
 
     invoke-virtual {p2, v0}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
 
-    .line 38
+    goto :goto_0
+
+    :cond_2
     invoke-static {p1, p2}, Lcom/tsf/shell/plugin/fontspicker/d;->b(Lcom/tsf/shell/plugin/fontspicker/a$a;Landroid/widget/TextView;)Z
 
     move-result v0
 
     if-eqz v0, :cond_0
+
+    sget-object v0, Landroid/graphics/Typeface;->DEFAULT:Landroid/graphics/Typeface;
+
+    invoke-virtual {p2, v0}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
 
     .line 42
     new-instance v0, Lcom/tsf/shell/plugin/fontspicker/d$a;

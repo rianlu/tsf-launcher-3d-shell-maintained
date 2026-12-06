@@ -610,6 +610,10 @@
 
     .line 171
     :cond_7
+    iget-object v0, p0, Lcom/tsf/shell/plugin/fontspicker/a;->b:Ljava/util/ArrayList;
+
+    invoke-static {v0}, Lcom/tsf/shell/compat/FontImportCompat;->prioritizeExternalFonts(Ljava/util/ArrayList;)V
+
     return-void
 .end method
 

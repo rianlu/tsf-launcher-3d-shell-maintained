@@ -82,16 +82,7 @@
     .locals 2
 
     .prologue
-    .line 116
-    const-wide/16 v0, 0xa
-
-    :try_start_0
-    invoke-static {v0, v1}, Ljava/lang/Thread;->sleep(J)V
-    :try_end_0
-    .catch Ljava/lang/InterruptedException; {:try_start_0 .. :try_end_0} :catch_0
-
     .line 123
-    :goto_0
     iget-object v0, p0, Lcom/tsf/shell/plugin/fontspicker/d$a;->e:Lcom/tsf/shell/plugin/fontspicker/a$a;
 
     iget-object v1, p0, Lcom/tsf/shell/plugin/fontspicker/d$a;->a:Lcom/tsf/shell/plugin/fontspicker/d;
@@ -102,16 +93,11 @@
 
     move-result-object v0
 
+    iget-object v1, p0, Lcom/tsf/shell/plugin/fontspicker/d$a;->e:Lcom/tsf/shell/plugin/fontspicker/a$a;
+
+    invoke-static {v1, v0}, Lcom/tsf/shell/compat/FontImportCompat;->putCachedPreviewTypeface(Ljava/lang/Object;Landroid/graphics/Typeface;)V
+
     return-object v0
-
-    .line 118
-    :catch_0
-    move-exception v0
-
-    .line 120
-    invoke-virtual {v0}, Ljava/lang/InterruptedException;->printStackTrace()V
-
-    goto :goto_0
 .end method
 
 .method protected bridge synthetic a([Ljava/lang/Object;)Ljava/lang/Object;

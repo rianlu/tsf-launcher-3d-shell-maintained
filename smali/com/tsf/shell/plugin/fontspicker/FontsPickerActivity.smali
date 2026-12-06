@@ -697,12 +697,7 @@
 
     move-result-object v0
 
-    invoke-virtual {p0, v0}, Lcom/tsf/shell/plugin/fontspicker/FontsPickerActivity;->a(Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v0
-
-    .line 504
-    invoke-virtual {v0, p3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    invoke-static {v0}, Lcom/tsf/shell/compat/FontImportCompat;->isSupportedFontFile(Ljava/lang/String;)Z
 
     move-result v0
 
@@ -1528,6 +1523,33 @@
     goto :goto_0
 .end method
 
+.method protected onActivityResult(IILandroid/content/Intent;)V
+    .locals 1
+
+    .prologue
+    invoke-static {p0, p1, p2, p3}, Lcom/tsf/shell/compat/FontImportCompat;->handleActivityResult(Landroid/app/Activity;IILandroid/content/Intent;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    return-void
+
+    :cond_0
+    invoke-super {p0, p1, p2, p3}, Landroid/app/Activity;->onActivityResult(IILandroid/content/Intent;)V
+
+    return-void
+.end method
+
+.method public startFontScan(Z)V
+    .locals 0
+
+    .prologue
+    invoke-direct {p0, p1}, Lcom/tsf/shell/plugin/fontspicker/FontsPickerActivity;->a(Z)V
+
+    return-void
+.end method
+
 .method public onClick(Landroid/view/View;)V
     .locals 2
 
@@ -1543,9 +1565,7 @@
     if-ne v0, v1, :cond_0
 
     .line 610
-    const/4 v0, 0x1
-
-    invoke-direct {p0, v0}, Lcom/tsf/shell/plugin/fontspicker/FontsPickerActivity;->a(Z)V
+    invoke-static {p0}, Lcom/tsf/shell/compat/FontImportCompat;->showScanOptionsDialog(Lcom/tsf/shell/plugin/fontspicker/FontsPickerActivity;)V
 
     .line 614
     :cond_0
@@ -1592,6 +1612,8 @@
 
     .line 70
     invoke-virtual {v0, p0}, Landroid/widget/ListView;->setOnItemClickListener(Landroid/widget/AdapterView$OnItemClickListener;)V
+
+    invoke-static {p0, v0}, Lcom/tsf/shell/compat/FontImportCompat;->setupHeaderAndList(Landroid/app/Activity;Landroid/widget/ListView;)V
 
     .line 74
     sget v0, Lcom/tsf/shell/plugin/themepicker/f$f;->imageView1:I
