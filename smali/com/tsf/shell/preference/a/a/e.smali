@@ -18,6 +18,8 @@
 
 .field private g:Lcom/censivn/C3DEngine/b/e/a;
 
+.field private h:Lcom/censivn/C3DEngine/b/e/j;
+
 
 # direct methods
 .method public constructor <init>()V
@@ -74,6 +76,32 @@
 
     .line 76
     iget-object v0, p0, Lcom/tsf/shell/preference/a/a/e;->g:Lcom/censivn/C3DEngine/b/e/a;
+
+    invoke-virtual {p0, v0}, Lcom/tsf/shell/preference/a/a/e;->b(Lcom/censivn/C3DEngine/b/e/f;)V
+
+    new-instance v0, Lcom/censivn/C3DEngine/b/e/j;
+
+    invoke-direct {v0}, Lcom/censivn/C3DEngine/b/e/j;-><init>()V
+
+    iput-object v0, p0, Lcom/tsf/shell/preference/a/a/e;->h:Lcom/censivn/C3DEngine/b/e/j;
+
+    invoke-static {}, Lcom/tsf/shell/compat/DrawerSearchCompat;->getPreferenceTitle()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Lcom/censivn/C3DEngine/b/e/j;->a(Ljava/lang/String;)V
+
+    invoke-static {}, Lcom/tsf/shell/compat/DrawerSearchCompat;->getCurrentEngineLabel()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Lcom/censivn/C3DEngine/b/e/j;->b(Ljava/lang/String;)V
+
+    new-instance v1, Lcom/tsf/shell/preference/a/a/e$2;
+
+    invoke-direct {v1, v0}, Lcom/tsf/shell/preference/a/a/e$2;-><init>(Lcom/censivn/C3DEngine/b/e/j;)V
+
+    invoke-virtual {v0, v1}, Lcom/censivn/C3DEngine/b/e/j;->a(Lcom/censivn/C3DEngine/b/e/j$a;)V
 
     invoke-virtual {p0, v0}, Lcom/tsf/shell/preference/a/a/e;->b(Lcom/censivn/C3DEngine/b/e/f;)V
 
@@ -512,6 +540,18 @@
     move-result v1
 
     invoke-virtual {v0, v1}, Lcom/censivn/C3DEngine/b/e/a;->c(Z)V
+
+    iget-object v0, p0, Lcom/tsf/shell/preference/a/a/e;->h:Lcom/censivn/C3DEngine/b/e/j;
+
+    if-eqz v0, :cond_after_search_pref
+
+    invoke-static {}, Lcom/tsf/shell/compat/DrawerSearchCompat;->getCurrentEngineLabel()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Lcom/censivn/C3DEngine/b/e/j;->b(Ljava/lang/String;)V
+
+    :cond_after_search_pref
 
     .line 169
     invoke-direct {p0}, Lcom/tsf/shell/preference/a/a/e;->i()V

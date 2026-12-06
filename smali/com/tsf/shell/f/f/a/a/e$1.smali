@@ -38,14 +38,19 @@
 
     .prologue
     .line 61
-    sget-object v0, Lcom/tsf/shell/manager/a;->d:Lcom/tsf/shell/manager/action/b;
-
-    const/4 v1, 0x7
-
-    const/4 v2, 0x1
-
-    invoke-virtual {v0, v1, v2}, Lcom/tsf/shell/manager/action/b;->a(IZ)V
+    invoke-static {}, Lcom/tsf/shell/compat/DrawerSearchCompat;->launchSearch()V
 
     .line 65
+    return-void
+.end method
+
+.method public c(Landroid/view/MotionEvent;)V
+    .locals 1
+
+    .prologue
+    iget-object v0, p0, Lcom/tsf/shell/f/f/a/a/e$1;->a:Lcom/tsf/shell/f/f/a/a/e;
+
+    invoke-static {v0}, Lcom/tsf/shell/compat/DrawerSearchCompat;->showPickerForBar(Ljava/lang/Object;)V
+
     return-void
 .end method

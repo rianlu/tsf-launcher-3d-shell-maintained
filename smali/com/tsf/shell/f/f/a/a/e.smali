@@ -190,7 +190,7 @@
 
     move-result v1
 
-    const/high16 v2, 0x42740000    # 61.0f
+    const/high16 v2, 0x42980000    # 76.0f
 
     invoke-static {v2}, Lcom/censivn/C3DEngine/b/b/a;->a(F)F
 
@@ -207,11 +207,7 @@
 
     move-result-object v0
 
-    const/high16 v1, -0x3f600000    # -5.0f
-
-    invoke-static {v1}, Lcom/censivn/C3DEngine/b/b/a;->a(F)F
-
-    move-result v1
+    const/4 v1, 0x0
 
     iput v1, v0, Lcom/censivn/C3DEngine/api/element/PositionNumber3d;->y:F
 
@@ -227,6 +223,10 @@
     invoke-virtual {v0, v1}, Lcom/censivn/C3DEngine/api/element/TextureList;->addElement(Lcom/censivn/C3DEngine/api/element/TextureElement;)Lcom/censivn/C3DEngine/api/element/TextureDescription;
 
     .line 116
+    iget-object v0, p0, Lcom/tsf/shell/f/f/a/a/e;->e:Lcom/censivn/C3DEngine/b/f/k;
+
+    invoke-virtual {v0, v4}, Lcom/censivn/C3DEngine/b/f/k;->mouseEnabled(Z)V
+
     iget-object v0, p0, Lcom/tsf/shell/f/f/a/a/e;->c:Lcom/censivn/C3DEngine/b/f/j;
 
     iget-object v1, p0, Lcom/tsf/shell/f/f/a/a/e;->e:Lcom/censivn/C3DEngine/b/f/k;
@@ -292,6 +292,34 @@
     .locals 4
 
     .prologue
+    invoke-static {}, Lcom/tsf/shell/compat/DrawerSearchCompat;->isVoiceVisible()Z
+
+    move-result v0
+
+    invoke-static {v0}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+
+    move-result-object v1
+
+    iget-object v2, p0, Lcom/tsf/shell/f/f/a/a/e;->d:Lcom/censivn/C3DEngine/b/f/k;
+
+    invoke-virtual {v2, v1}, Lcom/censivn/C3DEngine/b/f/k;->visible(Ljava/lang/Boolean;)V
+
+    iget-object v2, p0, Lcom/tsf/shell/f/f/a/a/e;->d:Lcom/censivn/C3DEngine/b/f/k;
+
+    invoke-virtual {v2, v0}, Lcom/censivn/C3DEngine/b/f/k;->mouseEnabled(Z)V
+
+    iget-object v0, p0, Lcom/tsf/shell/f/f/a/a/e;->e:Lcom/censivn/C3DEngine/b/f/k;
+
+    invoke-static {}, Lcom/tsf/shell/compat/DrawerSearchCompat;->getLogoWidthUnit()F
+
+    move-result v1
+
+    invoke-static {v1}, Lcom/censivn/C3DEngine/b/b/a;->a(F)F
+
+    move-result v1
+
+    invoke-virtual {v0, v1}, Lcom/censivn/C3DEngine/b/f/k;->a(F)V
+
     const/high16 v3, 0x40000000    # 2.0f
 
     .line 143
@@ -462,5 +490,23 @@
     invoke-static {v1, v2, v0}, Lcom/censivn/C3DEngine/b/g/c;->a(Lcom/censivn/C3DEngine/b/g/b/a;ILcom/censivn/C3DEngine/b/g/d;)V
 
     .line 181
+    return-void
+.end method
+
+.method public g()V
+    .locals 1
+
+    .prologue
+    iget-object v0, p0, Lcom/tsf/shell/f/f/a/a/e;->g:Lcom/censivn/C3DEngine/api/element/TextureElement;
+
+    invoke-static {v0}, Lcom/tsf/shell/compat/DrawerSearchCompat;->ensureLogoTexture(Lcom/censivn/C3DEngine/api/element/TextureElement;)V
+
+    iget-object v0, p0, Lcom/tsf/shell/f/f/a/a/e;->i:Lcom/tsf/shell/f/f/a/a/c;
+
+    if-eqz v0, :cond_0
+
+    invoke-virtual {v0}, Lcom/tsf/shell/f/f/a/a/c;->e()V
+
+    :cond_0
     return-void
 .end method

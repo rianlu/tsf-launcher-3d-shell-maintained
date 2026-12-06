@@ -44,26 +44,8 @@
 
     move-result-object v0
 
-    iget v0, v0, Lcom/censivn/C3DEngine/api/element/TextureElement;->id:I
-
-    if-nez v0, :cond_0
-
-    .line 107
-    invoke-static {}, Lcom/censivn/C3DEngine/a;->g()Lcom/censivn/C3DEngine/b/c/f;
-
-    move-result-object v0
-
-    iget-object v1, p0, Lcom/tsf/shell/f/f/a/a/e$4;->a:Lcom/tsf/shell/f/f/a/a/e;
-
-    invoke-static {v1}, Lcom/tsf/shell/f/f/a/a/e;->b(Lcom/tsf/shell/f/f/a/a/e;)Lcom/censivn/C3DEngine/api/element/TextureElement;
-
-    move-result-object v1
-
-    sget v2, Lcom/tsf/b$d;->allapps_google_icon:I
-
-    invoke-virtual {v0, v1, v2}, Lcom/censivn/C3DEngine/b/c/f;->a(Lcom/censivn/C3DEngine/api/element/TextureElement;I)V
+    invoke-static {v0}, Lcom/tsf/shell/compat/DrawerSearchCompat;->ensureLogoTexture(Lcom/censivn/C3DEngine/api/element/TextureElement;)V
 
     .line 111
-    :cond_0
     return-void
 .end method

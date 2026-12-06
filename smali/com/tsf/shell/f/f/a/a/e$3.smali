@@ -38,13 +38,7 @@
 
     .prologue
     .line 94
-    sget-object v0, Lcom/tsf/shell/manager/a;->d:Lcom/tsf/shell/manager/action/b;
-
-    const/16 v1, 0x8
-
-    const/4 v2, 0x1
-
-    invoke-virtual {v0, v1, v2}, Lcom/tsf/shell/manager/action/b;->a(IZ)V
+    invoke-static {}, Lcom/tsf/shell/compat/DrawerSearchCompat;->launchVoiceSearch()V
 
     .line 96
     return-void

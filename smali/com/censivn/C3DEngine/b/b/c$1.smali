@@ -56,6 +56,20 @@
     return-void
 .end method
 
+.method public c(Landroid/view/MotionEvent;)V
+    .locals 1
+
+    .prologue
+    iget-object v0, p0, Lcom/censivn/C3DEngine/b/b/c$1;->b:Lcom/censivn/C3DEngine/b/d/a;
+
+    if-eqz v0, :cond_0
+
+    invoke-virtual {v0, p1}, Lcom/censivn/C3DEngine/b/d/a;->c(Landroid/view/MotionEvent;)V
+
+    :cond_0
+    return-void
+.end method
+
 .method public a(Landroid/view/MotionEvent;Landroid/view/MotionEvent;)V
     .locals 1
 
