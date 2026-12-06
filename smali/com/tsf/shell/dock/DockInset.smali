@@ -11,7 +11,6 @@
 .method static constructor <clinit>()V
     .locals 1
 
-    .line 340
     const/4 v0, 0x1
 
     sput-boolean v0, Lcom/tsf/shell/dock/DockInset;->dockHiddenBeforeSubmenu:Z
@@ -22,17 +21,14 @@
 .method private constructor <init>()V
     .locals 0
 
-    .line 18
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 19
     return-void
 .end method
 
 .method public static alignIndicator()V
     .locals 3
 
-    .line 78
     :try_start_0
     const-string v0, "com.censivn.C3DEngine.b.b.a"
 
@@ -40,7 +36,6 @@
 
     move-result-object v0
 
-    .line 79
     const-string v1, "O"
 
     invoke-virtual {v0, v1}, Ljava/lang/Class;->getField(Ljava/lang/String;)Ljava/lang/reflect/Field;
@@ -55,10 +50,8 @@
 
     if-nez v1, :cond_0
 
-    .line 80
     return-void
 
-    .line 82
     :cond_0
     const-string v1, "h"
 
@@ -74,14 +67,11 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 84
     goto :goto_0
 
-    .line 83
     :catchall_0
     move-exception v0
 
-    .line 85
     :goto_0
     return-void
 .end method
@@ -89,29 +79,23 @@
 .method public static apply(Landroid/app/Activity;)V
     .locals 5
 
-    .line 143
     if-nez p0, :cond_0
 
-    .line 144
     return-void
 
-    .line 146
     :cond_0
     invoke-static {p0}, Lcom/tsf/shell/dock/DockInset;->read(Landroid/app/Activity;)I
 
     move-result p0
 
-    .line 147
     const/4 v0, 0x5
 
     const/4 v1, 0x0
 
     if-ge p0, v0, :cond_1
 
-    .line 148
     const/4 p0, 0x0
 
-    .line 151
     :cond_1
     :try_start_0
     const-string v0, "com.censivn.C3DEngine.b.b.a"
@@ -120,7 +104,6 @@
 
     move-result-object v0
 
-    .line 152
     const-string v2, "K"
 
     invoke-virtual {v0, v2}, Ljava/lang/Class;->getField(Ljava/lang/String;)Ljava/lang/reflect/Field;
@@ -131,14 +114,12 @@
 
     invoke-virtual {v2, v3, p0}, Ljava/lang/reflect/Field;->setInt(Ljava/lang/Object;I)V
 
-    .line 153
     const-string p0, "com.tsf.shell.f.c.a.f"
 
     invoke-static {p0}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
 
     move-result-object p0
 
-    .line 154
     const-string v2, "n"
 
     invoke-static {p0, v2}, Lcom/tsf/shell/dock/DockInset;->staticInt(Ljava/lang/Class;Ljava/lang/String;)Ljava/lang/reflect/Field;
@@ -151,7 +132,6 @@
 
     invoke-virtual {v2, v3, v4}, Ljava/lang/reflect/Field;->setInt(Ljava/lang/Object;I)V
 
-    .line 155
     const-string v2, "G"
 
     invoke-virtual {v0, v2}, Ljava/lang/Class;->getField(Ljava/lang/String;)Ljava/lang/reflect/Field;
@@ -164,7 +144,6 @@
 
     if-lez v2, :cond_2
 
-    .line 156
     const-string v2, "c"
 
     new-array v4, v1, [Ljava/lang/Class;
@@ -177,20 +156,16 @@
 
     invoke-virtual {v2, v3, v1}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 158
     :cond_2
     invoke-static {v0, p0}, Lcom/tsf/shell/dock/DockInset;->reposition(Ljava/lang/Class;Ljava/lang/Class;)V
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 160
     goto :goto_0
 
-    .line 159
     :catchall_0
     move-exception p0
 
-    .line 161
     :goto_0
     return-void
 .end method
@@ -203,7 +178,6 @@
         }
     .end annotation
 
-    .line 252
     invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object v0
@@ -234,7 +208,6 @@
 .method private static dotSize()I
     .locals 2
 
-    .line 316
     :try_start_0
     const-string v0, "com.tsf.shell.manager.g.a"
 
@@ -258,11 +231,9 @@
 
     return v0
 
-    .line 317
     :catchall_0
     move-exception v0
 
-    .line 318
     const/4 v0, 0x0
 
     return v0
@@ -276,7 +247,6 @@
         }
     .end annotation
 
-    .line 323
     invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object v0
@@ -285,12 +255,10 @@
 
     move-result-object p1
 
-    .line 324
     const/4 v0, 0x1
 
     invoke-virtual {p1, v0}, Ljava/lang/reflect/Field;->setAccessible(Z)V
 
-    .line 325
     invoke-virtual {p1, p0}, Ljava/lang/reflect/Field;->get(Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object p0
@@ -306,7 +274,6 @@
         }
     .end annotation
 
-    .line 257
     invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object v0
@@ -317,12 +284,10 @@
 
     move-result-object v0
 
-    .line 258
     const/4 v1, 0x1
 
     invoke-virtual {v0, v1}, Ljava/lang/reflect/Field;->setAccessible(Z)V
 
-    .line 259
     invoke-virtual {v0, p0}, Ljava/lang/reflect/Field;->getBoolean(Ljava/lang/Object;)Z
 
     move-result p0
@@ -333,7 +298,6 @@
 .method private static iconSize()I
     .locals 4
 
-    .line 304
     const/4 v0, 0x0
 
     :try_start_0
@@ -355,13 +319,10 @@
 
     move-result-object v1
 
-    .line 305
     if-nez v1, :cond_0
 
-    .line 306
     return v0
 
-    .line 308
     :cond_0
     invoke-virtual {v1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
@@ -381,18 +342,15 @@
 
     return v0
 
-    .line 309
     :catchall_0
     move-exception v1
 
-    .line 310
     return v0
 .end method
 
 .method public static lift()I
     .locals 8
 
-    .line 50
     const/4 v0, 0x0
 
     :try_start_0
@@ -402,7 +360,6 @@
 
     move-result-object v1
 
-    .line 51
     const-string v2, "O"
 
     invoke-virtual {v1, v2}, Ljava/lang/Class;->getField(Ljava/lang/String;)Ljava/lang/reflect/Field;
@@ -417,10 +374,8 @@
 
     if-nez v2, :cond_0
 
-    .line 52
     return v0
 
-    .line 54
     :cond_0
     const-string v2, "com.tsf.shell.manager.a"
 
@@ -438,7 +393,6 @@
 
     move-result-object v2
 
-    .line 55
     if-eqz v2, :cond_4
 
     invoke-virtual {v2}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
@@ -459,7 +413,6 @@
 
     goto :goto_2
 
-    .line 58
     :cond_1
     const-string v2, "d"
 
@@ -471,7 +424,6 @@
 
     move-result v2
 
-    .line 59
     const-string v4, "h"
 
     invoke-virtual {v1, v4}, Ljava/lang/Class;->getField(Ljava/lang/String;)Ljava/lang/reflect/Field;
@@ -482,12 +434,10 @@
 
     move-result v1
 
-    .line 60
     invoke-static {}, Lcom/tsf/shell/dock/DockInset;->iconSize()I
 
     move-result v4
 
-    .line 61
     if-lez v4, :cond_2
 
     div-int/lit8 v4, v4, 0x2
@@ -503,13 +453,11 @@
 
     move-result v4
 
-    .line 62
     :goto_0
     invoke-static {}, Lcom/tsf/shell/dock/DockInset;->dotSize()I
 
     move-result v5
 
-    .line 63
     if-lez v5, :cond_3
 
     div-int/lit8 v5, v5, 0x2
@@ -525,7 +473,6 @@
 
     move-result v5
 
-    .line 64
     :goto_1
     const-string v6, "com.tsf.shell.f.c.a.f"
 
@@ -543,7 +490,6 @@
 
     move-result v3
 
-    .line 65
     const/high16 v6, 0x40c00000    # 6.0f
 
     mul-float v2, v2, v6
@@ -552,7 +498,6 @@
 
     move-result v2
 
-    .line 66
     add-int/2addr v4, v1
 
     add-int/2addr v4, v5
@@ -569,23 +514,19 @@
 
     return v0
 
-    .line 56
     :cond_4
     :goto_2
     return v0
 
-    .line 67
     :catchall_0
     move-exception v1
 
-    .line 68
     return v0
 .end method
 
 .method private static liveInset(Landroid/app/Activity;)I
     .locals 3
 
-    .line 276
     sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
 
     const/16 v1, 0x17
@@ -602,7 +543,6 @@
 
     goto :goto_0
 
-    .line 279
     :cond_0
     invoke-virtual {p0}, Landroid/app/Activity;->getWindow()Landroid/view/Window;
 
@@ -612,25 +552,19 @@
 
     move-result-object p0
 
-    .line 280
     if-nez p0, :cond_1
 
-    .line 281
     return v2
 
-    .line 283
     :cond_1
     invoke-virtual {p0}, Landroid/view/View;->getRootWindowInsets()Landroid/view/WindowInsets;
 
     move-result-object p0
 
-    .line 284
     if-nez p0, :cond_2
 
-    .line 285
     return v2
 
-    .line 287
     :cond_2
     sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
 
@@ -638,7 +572,6 @@
 
     if-lt v0, v1, :cond_3
 
-    .line 288
     invoke-static {}, Landroid/view/WindowInsets$Type;->navigationBars()I
 
     move-result v0
@@ -651,7 +584,6 @@
 
     return p0
 
-    .line 290
     :cond_3
     invoke-virtual {p0}, Landroid/view/WindowInsets;->getSystemWindowInsetBottom()I
 
@@ -659,7 +591,6 @@
 
     return p0
 
-    .line 277
     :cond_4
     :goto_0
     return v2
@@ -681,7 +612,6 @@
         }
     .end annotation
 
-    .line 108
     const-string v0, "com.tsf.shell.manager.a"
 
     invoke-static {v0}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
@@ -700,13 +630,10 @@
 
     move-result-object v0
 
-    .line 109
     if-nez v0, :cond_0
 
-    .line 110
     return-void
 
-    .line 112
     :cond_0
     invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
@@ -728,13 +655,10 @@
 
     move-result-object v0
 
-    .line 113
     if-nez v0, :cond_1
 
-    .line 114
     return-void
 
-    .line 116
     :cond_1
     const-string v2, "T"
 
@@ -742,13 +666,10 @@
 
     move-result-object v0
 
-    .line 117
     if-nez v0, :cond_2
 
-    .line 118
     return-void
 
-    .line 120
     :cond_2
     const-string v2, "C"
 
@@ -764,7 +685,6 @@
 
     int-to-float p0, p0
 
-    .line 121
     invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object p1
@@ -783,28 +703,23 @@
 
     move-result-object p1
 
-    .line 122
     if-eqz p1, :cond_3
 
-    .line 123
     invoke-static {p1}, Lcom/tsf/shell/dock/DockInset;->yOf(Ljava/lang/Object;)F
 
     move-result p1
 
     sub-float/2addr p0, p1
 
-    .line 125
     :cond_3
     invoke-static {v0, p0}, Lcom/tsf/shell/dock/DockInset;->setY(Ljava/lang/Object;F)V
 
-    .line 126
     return-void
 .end method
 
 .method public static noteDockBeforeSubmenu()V
     .locals 4
 
-    .line 345
     const/4 v0, 0x1
 
     :try_start_0
@@ -826,7 +741,6 @@
 
     move-result-object v1
 
-    .line 346
     if-nez v1, :cond_0
 
     :goto_0
@@ -849,7 +763,6 @@
 
     goto :goto_0
 
-    .line 347
     :goto_1
     if-eqz v2, :cond_2
 
@@ -875,17 +788,13 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 350
     goto :goto_4
 
-    .line 348
     :catchall_0
     move-exception v1
 
-    .line 349
     sput-boolean v0, Lcom/tsf/shell/dock/DockInset;->dockHiddenBeforeSubmenu:Z
 
-    .line 351
     :goto_4
     return-void
 .end method
@@ -893,7 +802,6 @@
 .method public static place()V
     .locals 6
 
-    .line 131
     :try_start_0
     const-string v0, "com.censivn.C3DEngine.b.b.a"
 
@@ -901,14 +809,12 @@
 
     move-result-object v0
 
-    .line 132
     const-string v1, "com.tsf.shell.f.c.a.f"
 
     invoke-static {v1}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
 
     move-result-object v1
 
-    .line 133
     const-string v2, "n"
 
     invoke-static {v1, v2}, Lcom/tsf/shell/dock/DockInset;->staticInt(Ljava/lang/Class;Ljava/lang/String;)Ljava/lang/reflect/Field;
@@ -923,7 +829,6 @@
 
     invoke-virtual {v2, v4, v3}, Ljava/lang/reflect/Field;->setInt(Ljava/lang/Object;I)V
 
-    .line 134
     const-string v2, "G"
 
     invoke-virtual {v0, v2}, Ljava/lang/Class;->getField(Ljava/lang/String;)Ljava/lang/reflect/Field;
@@ -936,7 +841,6 @@
 
     if-lez v2, :cond_0
 
-    .line 135
     const-string v2, "c"
 
     const/4 v3, 0x0
@@ -951,20 +855,16 @@
 
     invoke-virtual {v2, v4, v3}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 137
     :cond_0
     invoke-static {v0, v1}, Lcom/tsf/shell/dock/DockInset;->reposition(Ljava/lang/Class;Ljava/lang/Class;)V
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 139
     goto :goto_0
 
-    .line 138
     :catchall_0
     move-exception v0
 
-    .line 140
     :goto_0
     return-void
 .end method
@@ -972,18 +872,14 @@
 .method public static read(Landroid/app/Activity;)I
     .locals 1
 
-    .line 35
     invoke-static {p0}, Lcom/tsf/shell/dock/DockInset;->liveInset(Landroid/app/Activity;)I
 
     move-result v0
 
-    .line 36
     if-lez v0, :cond_0
 
-    .line 37
     return v0
 
-    .line 39
     :cond_0
     invoke-static {p0}, Lcom/tsf/shell/dock/DockInset;->resourceInset(Landroid/app/Activity;)I
 
@@ -995,7 +891,6 @@
 .method public static releaseIndicator()V
     .locals 8
 
-    .line 93
     :try_start_0
     const-string v0, "com.censivn.C3DEngine.b.b.a"
 
@@ -1003,7 +898,6 @@
 
     move-result-object v0
 
-    .line 94
     const-string v1, "O"
 
     invoke-virtual {v0, v1}, Ljava/lang/Class;->getField(Ljava/lang/String;)Ljava/lang/reflect/Field;
@@ -1018,10 +912,8 @@
 
     if-nez v1, :cond_0
 
-    .line 95
     return-void
 
-    .line 97
     :cond_0
     const-string v1, "h"
 
@@ -1033,14 +925,12 @@
 
     move-result v1
 
-    .line 98
     const-string v3, "com.tsf.shell.manager.b.e"
 
     invoke-static {v3}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
 
     move-result-object v3
 
-    .line 99
     sget-object v4, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
 
     const-string v5, "R"
@@ -1065,7 +955,6 @@
 
     if-eqz v3, :cond_1
 
-    .line 100
     const-string v1, "g"
 
     invoke-virtual {v0, v1}, Ljava/lang/Class;->getField(Ljava/lang/String;)Ljava/lang/reflect/Field;
@@ -1076,20 +965,16 @@
 
     move-result v1
 
-    .line 102
     :cond_1
     invoke-static {v0, v1}, Lcom/tsf/shell/dock/DockInset;->moveIndicator(Ljava/lang/Class;I)V
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 104
     goto :goto_0
 
-    .line 103
     :catchall_0
     move-exception v0
 
-    .line 105
     :goto_0
     return-void
 .end method
@@ -1112,7 +997,6 @@
         }
     .end annotation
 
-    .line 164
     const-string v0, "com.tsf.shell.manager.a"
 
     invoke-static {v0}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
@@ -1131,7 +1015,6 @@
 
     move-result-object v0
 
-    .line 165
     if-eqz v0, :cond_4
 
     const-string v2, "G"
@@ -1148,7 +1031,6 @@
 
     goto/16 :goto_0
 
-    .line 168
     :cond_0
     const-string v2, "C"
 
@@ -1162,7 +1044,6 @@
 
     int-to-float v2, v2
 
-    .line 169
     const-string v3, "O"
 
     invoke-virtual {p0, v3}, Ljava/lang/Class;->getField(Ljava/lang/String;)Ljava/lang/reflect/Field;
@@ -1173,7 +1054,6 @@
 
     move-result v3
 
-    .line 170
     invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object v4
@@ -1188,34 +1068,28 @@
 
     move-result-object v4
 
-    .line 171
     const-string v6, "b"
 
     if-eqz v3, :cond_1
 
     if-eqz v4, :cond_1
 
-    .line 172
     const-string v7, "d"
 
     invoke-static {v4, v7}, Lcom/tsf/shell/dock/DockInset;->field(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
 
     move-result-object v7
 
-    .line 173
     invoke-static {v7, v2}, Lcom/tsf/shell/dock/DockInset;->setY(Ljava/lang/Object;F)V
 
-    .line 174
     const-string v7, "f"
 
     invoke-static {v4, v7}, Lcom/tsf/shell/dock/DockInset;->field(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
 
     move-result-object v4
 
-    .line 175
     if-eqz v4, :cond_1
 
-    .line 176
     invoke-virtual {v4}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object v7
@@ -1234,10 +1108,8 @@
 
     move-result-object v4
 
-    .line 177
     if-eqz v4, :cond_1
 
-    .line 178
     invoke-virtual {v4}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object v7
@@ -1248,7 +1120,6 @@
 
     invoke-virtual {v7, v4, v2}, Ljava/lang/reflect/Field;->setFloat(Ljava/lang/Object;F)V
 
-    .line 182
     :cond_1
     invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
@@ -1262,13 +1133,10 @@
 
     move-result-object v0
 
-    .line 183
     if-nez v0, :cond_2
 
-    .line 184
     return-void
 
-    .line 186
     :cond_2
     if-eqz v3, :cond_3
 
@@ -1278,10 +1146,8 @@
 
     if-nez v3, :cond_3
 
-    .line 187
     invoke-static {}, Lcom/tsf/shell/dock/DockInset;->alignIndicator()V
 
-    .line 189
     :cond_3
     invoke-virtual {p1, v5}, Ljava/lang/Class;->getField(Ljava/lang/String;)Ljava/lang/reflect/Field;
 
@@ -1309,38 +1175,30 @@
 
     add-float/2addr v2, v1
 
-    .line 190
     const-string v1, "v"
 
     invoke-virtual {p1, v1}, Ljava/lang/Class;->getDeclaredField(Ljava/lang/String;)Ljava/lang/reflect/Field;
 
     move-result-object v1
 
-    .line 191
     const/4 v3, 0x1
 
     invoke-virtual {v1, v3}, Ljava/lang/reflect/Field;->setAccessible(Z)V
 
-    .line 192
     invoke-virtual {v1, v0, v2}, Ljava/lang/reflect/Field;->setFloat(Ljava/lang/Object;F)V
 
-    .line 193
     const-string v1, "t"
 
     invoke-static {v0, v1}, Lcom/tsf/shell/dock/DockInset;->field(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
 
     move-result-object v1
 
-    .line 194
     invoke-static {v1, v2}, Lcom/tsf/shell/dock/DockInset;->setY(Ljava/lang/Object;F)V
 
-    .line 195
     invoke-static {p0, p1, v0, v1}, Lcom/tsf/shell/dock/DockInset;->separateFromDots(Ljava/lang/Class;Ljava/lang/Class;Ljava/lang/Object;Ljava/lang/Object;)V
 
-    .line 196
     return-void
 
-    .line 166
     :cond_4
     :goto_0
     return-void
@@ -1349,12 +1207,10 @@
 .method private static resourceInset(Landroid/app/Activity;)I
     .locals 3
 
-    .line 294
     invoke-virtual {p0}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
 
     move-result-object p0
 
-    .line 295
     const-string v0, "dimen"
 
     const-string v1, "android"
@@ -1365,15 +1221,12 @@
 
     move-result v0
 
-    .line 296
     if-gtz v0, :cond_0
 
-    .line 297
     const/4 p0, 0x0
 
     return p0
 
-    .line 299
     :cond_0
     invoke-virtual {p0, v0}, Landroid/content/res/Resources;->getDimensionPixelSize(I)I
 
@@ -1385,13 +1238,10 @@
 .method public static schedule(Landroid/app/Activity;)V
     .locals 2
 
-    .line 22
     if-nez p0, :cond_0
 
-    .line 23
     return-void
 
-    .line 25
     :cond_0
     invoke-virtual {p0}, Landroid/app/Activity;->getWindow()Landroid/view/Window;
 
@@ -1401,14 +1251,12 @@
 
     move-result-object v0
 
-    .line 26
     new-instance v1, Lcom/tsf/shell/dock/DockInset$1;
 
     invoke-direct {v1, p0}, Lcom/tsf/shell/dock/DockInset$1;-><init>(Landroid/app/Activity;)V
 
     invoke-virtual {v0, v1}, Landroid/view/View;->post(Ljava/lang/Runnable;)Z
 
-    .line 32
     return-void
 .end method
 
@@ -1433,7 +1281,6 @@
         }
     .end annotation
 
-    .line 204
     const-string v0, "com.tsf.shell.manager.a"
 
     invoke-static {v0}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
@@ -1452,14 +1299,12 @@
 
     move-result-object v0
 
-    .line 205
     if-eqz v0, :cond_6
 
     if-nez p3, :cond_0
 
     goto/16 :goto_1
 
-    .line 208
     :cond_0
     invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
@@ -1481,13 +1326,10 @@
 
     move-result-object v0
 
-    .line 209
     if-nez v0, :cond_1
 
-    .line 210
     return-void
 
-    .line 212
     :cond_1
     const-string v2, "T"
 
@@ -1495,24 +1337,19 @@
 
     move-result-object v0
 
-    .line 213
     if-nez v0, :cond_2
 
-    .line 214
     return-void
 
-    .line 216
     :cond_2
     invoke-static {p3}, Lcom/tsf/shell/dock/DockInset;->yOf(Ljava/lang/Object;)F
 
     move-result v2
 
-    .line 217
     invoke-static {v0}, Lcom/tsf/shell/dock/DockInset;->yOf(Ljava/lang/Object;)F
 
     move-result v3
 
-    .line 218
     const-string v5, "minY"
 
     invoke-static {p3, v5}, Lcom/tsf/shell/dock/DockInset;->bounds(Ljava/lang/Object;Ljava/lang/String;)F
@@ -1529,7 +1366,6 @@
 
     move-result-object v6
 
-    .line 219
     invoke-static {v0, v5}, Lcom/tsf/shell/dock/DockInset;->bounds(Ljava/lang/Object;Ljava/lang/String;)F
 
     move-result v5
@@ -1542,7 +1378,6 @@
 
     move-result-object v0
 
-    .line 220
     const-string v3, "d"
 
     invoke-virtual {p0, v3}, Ljava/lang/Class;->getField(Ljava/lang/String;)Ljava/lang/reflect/Field;
@@ -1557,7 +1392,6 @@
 
     mul-float v3, v3, v5
 
-    .line 221
     const/4 v5, 0x1
 
     aget v7, v0, v5
@@ -1578,7 +1412,6 @@
 
     goto :goto_0
 
-    .line 224
     :cond_3
     aget v0, v0, v5
 
@@ -1588,37 +1421,29 @@
 
     sub-float/2addr v0, v3
 
-    .line 225
     const/high16 v3, 0x3f800000    # 1.0f
 
     cmpg-float v3, v0, v3
 
     if-gtz v3, :cond_4
 
-    .line 226
     return-void
 
-    .line 228
     :cond_4
     add-float/2addr v2, v0
 
-    .line 229
     const-string v0, "v"
 
     invoke-virtual {p1, v0}, Ljava/lang/Class;->getDeclaredField(Ljava/lang/String;)Ljava/lang/reflect/Field;
 
     move-result-object v0
 
-    .line 230
     invoke-virtual {v0, v5}, Ljava/lang/reflect/Field;->setAccessible(Z)V
 
-    .line 231
     invoke-virtual {v0, p2, v2}, Ljava/lang/reflect/Field;->setFloat(Ljava/lang/Object;F)V
 
-    .line 232
     invoke-static {p3, v2}, Lcom/tsf/shell/dock/DockInset;->setY(Ljava/lang/Object;F)V
 
-    .line 233
     const-string p2, "a"
 
     invoke-static {p1, p2}, Lcom/tsf/shell/dock/DockInset;->staticInt(Ljava/lang/Class;Ljava/lang/String;)Ljava/lang/reflect/Field;
@@ -1629,7 +1454,6 @@
 
     move-result p2
 
-    .line 234
     const-string p3, "C"
 
     invoke-virtual {p0, p3}, Ljava/lang/Class;->getField(Ljava/lang/String;)Ljava/lang/reflect/Field;
@@ -1640,7 +1464,6 @@
 
     move-result p0
 
-    .line 235
     const-string p3, "n"
 
     invoke-static {p1, p3}, Lcom/tsf/shell/dock/DockInset;->staticInt(Ljava/lang/Class;Ljava/lang/String;)Ljava/lang/reflect/Field;
@@ -1665,15 +1488,12 @@
 
     invoke-virtual {p1, v1, p0}, Ljava/lang/reflect/Field;->setInt(Ljava/lang/Object;I)V
 
-    .line 236
     return-void
 
-    .line 222
     :cond_5
     :goto_0
     return-void
 
-    .line 206
     :cond_6
     :goto_1
     return-void
@@ -1687,13 +1507,10 @@
         }
     .end annotation
 
-    .line 329
     if-nez p0, :cond_0
 
-    .line 330
     return-void
 
-    .line 332
     :cond_0
     invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
@@ -1709,20 +1526,16 @@
 
     move-result-object v0
 
-    .line 333
     new-array v1, v2, [Ljava/lang/Object;
 
     invoke-virtual {v0, p0, v1}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object p0
 
-    .line 334
     if-nez p0, :cond_1
 
-    .line 335
     return-void
 
-    .line 337
     :cond_1
     invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
@@ -1736,24 +1549,20 @@
 
     invoke-virtual {v0, p0, p1}, Ljava/lang/reflect/Field;->setFloat(Ljava/lang/Object;F)V
 
-    .line 338
     return-void
 .end method
 
-.method public static skipDockRestore()Z
+.method public static skipDockRestore(Ljava/lang/Object;)Z
     .locals 7
 
-    .line 358
     sget-boolean v0, Lcom/tsf/shell/dock/DockInset;->dockHiddenBeforeSubmenu:Z
 
     const/4 v1, 0x0
 
     if-nez v0, :cond_0
 
-    .line 359
     return v1
 
-    .line 362
     :cond_0
     :try_start_0
     const-string v0, "com.tsf.shell.manager.a"
@@ -1762,8 +1571,7 @@
 
     move-result-object v0
 
-    .line 363
-    const-string v2, "o"
+    const-string v2, "c"
 
     invoke-virtual {v0, v2}, Ljava/lang/Class;->getField(Ljava/lang/String;)Ljava/lang/reflect/Field;
 
@@ -1775,73 +1583,100 @@
 
     move-result-object v2
 
-    .line 364
-    if-eqz v2, :cond_1
+    const/4 v4, 0x1
 
-    .line 365
+    if-eqz v2, :cond_2
+
     invoke-virtual {v2}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
-    move-result-object v4
+    move-result-object v5
+
+    const-string v6, "h"
+
+    invoke-virtual {v5, v6}, Ljava/lang/Class;->getDeclaredField(Ljava/lang/String;)Ljava/lang/reflect/Field;
+
+    move-result-object v5
+
+    invoke-virtual {v5, v4}, Ljava/lang/reflect/Field;->setAccessible(Z)V
+
+    invoke-virtual {v5, v2}, Ljava/lang/reflect/Field;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v6
+
+    if-eq v6, p0, :cond_1
+
+    return v4
+
+    :cond_1
+    invoke-virtual {v5, v2, v3}, Ljava/lang/reflect/Field;->set(Ljava/lang/Object;Ljava/lang/Object;)V
+
+    :cond_2
+    const-string p0, "o"
+
+    invoke-virtual {v0, p0}, Ljava/lang/Class;->getField(Ljava/lang/String;)Ljava/lang/reflect/Field;
+
+    move-result-object p0
+
+    invoke-virtual {p0, v3}, Ljava/lang/reflect/Field;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object p0
+
+    if-eqz p0, :cond_3
+
+    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    move-result-object v2
 
     const-string v5, "i"
 
     new-array v6, v1, [Ljava/lang/Class;
 
-    invoke-virtual {v4, v5, v6}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+    invoke-virtual {v2, v5, v6}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
 
-    move-result-object v4
+    move-result-object v2
 
     new-array v5, v1, [Ljava/lang/Object;
 
-    invoke-virtual {v4, v2, v5}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+    invoke-virtual {v2, p0, v5}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 367
-    :cond_1
-    const-string v2, "n"
+    :cond_3
+    const-string p0, "n"
 
-    invoke-virtual {v0, v2}, Ljava/lang/Class;->getField(Ljava/lang/String;)Ljava/lang/reflect/Field;
+    invoke-virtual {v0, p0}, Ljava/lang/Class;->getField(Ljava/lang/String;)Ljava/lang/reflect/Field;
+
+    move-result-object p0
+
+    invoke-virtual {p0, v3}, Ljava/lang/reflect/Field;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object p0
+
+    if-eqz p0, :cond_4
+
+    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object v0
 
-    invoke-virtual {v0, v3}, Ljava/lang/reflect/Field;->get(Ljava/lang/Object;)Ljava/lang/Object;
+    const-string v2, "j"
+
+    new-array v3, v1, [Ljava/lang/Class;
+
+    invoke-virtual {v0, v2, v3}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
 
     move-result-object v0
 
-    .line 368
-    if-eqz v0, :cond_2
+    new-array v2, v1, [Ljava/lang/Object;
 
-    .line 369
-    invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
-
-    move-result-object v2
-
-    const-string v3, "j"
-
-    new-array v4, v1, [Ljava/lang/Class;
-
-    invoke-virtual {v2, v3, v4}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
-
-    move-result-object v2
-
-    new-array v1, v1, [Ljava/lang/Object;
-
-    invoke-virtual {v2, v0, v1}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+    invoke-virtual {v0, p0, v2}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 372
-    :cond_2
-    goto :goto_0
+    :cond_4
+    return v4
 
-    .line 371
     :catchall_0
-    move-exception v0
+    move-exception p0
 
-    .line 373
-    :goto_0
-    const/4 v0, 0x1
-
-    return v0
+    return v1
 .end method
 
 .method private static staticInt(Ljava/lang/Class;Ljava/lang/String;)Ljava/lang/reflect/Field;
@@ -1863,7 +1698,6 @@
         }
     .end annotation
 
-    .line 264
     invoke-virtual {p0}, Ljava/lang/Class;->getDeclaredFields()[Ljava/lang/reflect/Field;
 
     move-result-object p0
@@ -1877,7 +1711,6 @@
 
     aget-object v2, p0, v1
 
-    .line 265
     invoke-virtual {v2}, Ljava/lang/reflect/Field;->getName()Ljava/lang/String;
 
     move-result-object v3
@@ -1888,7 +1721,6 @@
 
     if-eqz v3, :cond_0
 
-    .line 266
     invoke-virtual {v2}, Ljava/lang/reflect/Field;->getType()Ljava/lang/Class;
 
     move-result-object v3
@@ -1897,7 +1729,6 @@
 
     if-ne v3, v4, :cond_0
 
-    .line 267
     invoke-virtual {v2}, Ljava/lang/reflect/Field;->getModifiers()I
 
     move-result v3
@@ -1908,21 +1739,17 @@
 
     if-eqz v3, :cond_0
 
-    .line 268
     const/4 p0, 0x1
 
     invoke-virtual {v2, p0}, Ljava/lang/reflect/Field;->setAccessible(Z)V
 
-    .line 269
     return-object v2
 
-    .line 264
     :cond_0
     add-int/lit8 v1, v1, 0x1
 
     goto :goto_0
 
-    .line 272
     :cond_1
     new-instance p0, Ljava/lang/NoSuchFieldException;
 
@@ -1934,7 +1761,6 @@
 .method private static worldSpan(FFF)[F
     .locals 5
 
-    .line 240
     invoke-static {p1}, Ljava/lang/Math;->abs(F)F
 
     move-result v0
@@ -1959,7 +1785,6 @@
 
     if-gez v0, :cond_0
 
-    .line 241
     add-float/2addr p1, p0
 
     add-float/2addr p0, p2
@@ -1972,7 +1797,6 @@
 
     return-object p2
 
-    .line 243
     :cond_0
     new-array p0, v3, [F
 
@@ -1991,7 +1815,6 @@
         }
     .end annotation
 
-    .line 247
     invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object v0
@@ -2012,7 +1835,6 @@
 
     move-result-object p0
 
-    .line 248
     invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object v0

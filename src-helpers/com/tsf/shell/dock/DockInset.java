@@ -352,14 +352,24 @@ public final class DockInset {
 
     /**
      * The drawer submenu returns through the same path that shows the desktop dock.
-     * When the dock was already hidden, restore the other controls and leave it hidden.
+     * When the dock was already hidden, release the scene lock and restore the other controls
+     * without showing the sliding dock.
      */
-    public static boolean skipDockRestore() {
+    public static boolean skipDockRestore(Object owner) {
         if (!dockHiddenBeforeSubmenu) {
             return false;
         }
         try {
             Class<?> shell = Class.forName("com.tsf.shell.manager.a");
+            Object scene = shell.getField("c").get(null);
+            if (scene != null) {
+                Field lock = scene.getClass().getDeclaredField("h");
+                lock.setAccessible(true);
+                if (lock.get(scene) != owner) {
+                    return true;
+                }
+                lock.set(scene, null);
+            }
             Object hotseat = shell.getField("o").get(null);
             if (hotseat != null) {
                 hotseat.getClass().getMethod("i").invoke(hotseat);
@@ -368,8 +378,9 @@ public final class DockInset {
             if (pages != null) {
                 pages.getClass().getMethod("j").invoke(pages);
             }
+            return true;
         } catch (Throwable ignored) {
+            return false;
         }
-        return true;
     }
 }

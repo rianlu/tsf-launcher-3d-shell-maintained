@@ -4445,7 +4445,7 @@
     iput-boolean v0, p0, Lcom/tsf/shell/f/f/a/h;->an:Z
 
     .line 307
-    invoke-static {}, Lcom/tsf/shell/dock/DockInset;->skipDockRestore()Z
+    invoke-static {p0}, Lcom/tsf/shell/dock/DockInset;->skipDockRestore(Ljava/lang/Object;)Z
 
     move-result v0
 
