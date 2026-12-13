@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "versionCode": 30914,
-  "versionName": "3.9.4-r10",
-  "tag": "v3.9.4-r10",
-  "fileName": "tsf-launcher-maintained-3.9.4-r10.apk",
-  "sha256": "66ca4827994987da40d07a8ae59a874426978f3b79718226180ca49099deeb25",
-  "changelog": "Fixed an intermittent issue where long-pressing empty desktop space failed to open the main menu after exiting App Drawer submenus. Added customizable search engines for the App Drawer search bar (System default, Baidu, Bing, Google, Sogou, DuckDuckGo) with app-first / browser-fallback launch and long-press quick switching. Added one-tap local .ttf/.otf font importing (auto-pinned to top, long-press to delete, non-ASCII filename support), local/system font scan selection, and smooth preview caching without scroll flicker.",
-  "changelogZh": "修复退出应用抽屉二级菜单后桌面空白处长按偶发无法弹出主菜单的问题；应用抽屉搜索栏新增自定义搜索引擎（系统默认、百度、必应、Google、搜狗、DuckDuckGo，支持长按搜索栏即时切换或在抽屉首选项设置）；主题自定义字体页新增本地 .ttf/.otf 一键导入（自动置顶、长按可删除、兼容中文文件名）、本地/系统分层扫描与列表预览缓存，彻底消除滚动闪烁。"
+  "versionCode": 30915,
+  "versionName": "3.9.4-r11",
+  "tag": "v3.9.4-r11",
+  "fileName": "tsf-launcher-maintained-3.9.4-r11.apk",
+  "sha256": "d1683a4f757ea8887290af4a370b1f89c64a403bce22092fdcc34c8abdea7bdb",
+  "changelog": "Fixed the sliding dock failing to reappear after being hidden and exiting App Drawer submenus. Filtered hidden apps out of the App Drawer search Recent row. Fixed an infinite Home/ShellActivity startup loop after resetting the desktop or restoring cross-device backups, added WAL sidecar cleanup on reset, and added an Import file button (SAF) to restore .config backups from any folder.",
+  "changelogZh": "修复依靠栏（停靠栏）隐藏后进出抽屉二级菜单导致无法再显示的问题；修复应用抽屉隐藏应用后查找页「最近打开」仍显示的问题；修复重置桌面与跨设备恢复备份后触发启动死循环无法进入桌面的问题并补齐 WAL 残留清理；恢复备份新增「从文件导入」支持系统文件选择器一键导入 .config 备份。"
 }
