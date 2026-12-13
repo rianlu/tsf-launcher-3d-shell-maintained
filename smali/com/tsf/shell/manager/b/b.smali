@@ -307,6 +307,8 @@
     .line 91
     invoke-virtual {v0, v1}, Landroid/app/AlertDialog$Builder;->setView(Landroid/view/View;)Landroid/app/AlertDialog$Builder;
 
+    invoke-static {v0, p1}, Lcom/tsf/shell/compat/BackupImportCompat;->attachImportButton(Landroid/app/AlertDialog$Builder;Landroid/content/Context;)V
+
     .line 93
     invoke-virtual {v0}, Landroid/app/AlertDialog$Builder;->create()Landroid/app/AlertDialog;
 

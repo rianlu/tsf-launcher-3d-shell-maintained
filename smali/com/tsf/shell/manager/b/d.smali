@@ -322,6 +322,8 @@
 
     move-result-object v3
 
+    if-eqz v3, :cond_1
+
     move v0, v1
 
     .line 57
@@ -433,6 +435,8 @@
 
     .line 79
     :cond_1
+    invoke-static {p0, v2}, Lcom/tsf/shell/compat/BackupImportCompat;->appendPrivateBackups(Landroid/content/Context;Ljava/util/ArrayList;)V
+
     new-instance v0, Lcom/tsf/shell/manager/b/b;
 
     invoke-direct {v0}, Lcom/tsf/shell/manager/b/b;-><init>()V
@@ -1363,6 +1367,14 @@
 
     .line 388
     :cond_0
+    invoke-static {}, Lcom/tsf/shell/manager/b/d;->c()Ljava/io/File;
+
+    move-result-object v1
+
+    invoke-static {v0, v1}, Lcom/tsf/shell/compat/BackupImportCompat;->cleanResetResiduals(Ljava/io/File;Ljava/io/File;)V
+
+    invoke-static {}, Lcom/tsf/shell/manager/b/f;->c()V
+
     invoke-static {}, Lcom/tsf/shell/theme/inside/ThemeManager;->getInstance()Lcom/tsf/shell/theme/inside/ThemeManager;
 
     move-result-object v0

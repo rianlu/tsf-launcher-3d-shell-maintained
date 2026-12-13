@@ -220,5 +220,6 @@
         <provider android:authorities="com.tsf.extend.wallpaper" android:name="com.tsf.extend.wallpaper.WallpaperContentProvider" android:process=":wallpaper"/>
         <provider android:authorities="com.tsf.shell.ThemeCmClubProvider" android:exported="false" android:name="com.tsf.extend.theme.ThemeCmClubProvider"/>
         <activity android:name="com.tsf.shell.toggle.PermissionRequestActivity" android:exported="true" android:permission="com.tsf.shell.permission.REQUEST_RUNTIME_PERMISSIONS" android:excludeFromRecents="true" android:theme="@android:style/Theme.Translucent.NoTitleBar"/>
+        <activity android:name="com.tsf.shell.compat.BackupImportActivity" android:exported="false" android:excludeFromRecents="true" android:theme="@android:style/Theme.Translucent.NoTitleBar"/>
     </application>
 </manifest>
