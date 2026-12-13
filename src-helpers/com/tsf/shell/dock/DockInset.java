@@ -370,6 +370,16 @@ public final class DockInset {
                 }
                 lock.set(scene, null);
             }
+            Object dock = shell.getField("g").get(null);
+            Object sliding = dock == null ? null : dock.getClass().getField("b").get(dock);
+            if (sliding != null) {
+                try {
+                    Field alField = sliding.getClass().getDeclaredField("al");
+                    alField.setAccessible(true);
+                    alField.setBoolean(sliding, false);
+                } catch (Throwable ignored) {
+                }
+            }
             Object hotseat = shell.getField("o").get(null);
             if (hotseat != null) {
                 hotseat.getClass().getMethod("i").invoke(hotseat);

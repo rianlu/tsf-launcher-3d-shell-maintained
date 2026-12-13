@@ -506,6 +506,27 @@
 
     check-cast v0, Lcom/tsf/shell/f/i/b/e/g;
 
+    invoke-virtual {v0}, Lcom/tsf/shell/f/i/b/e/g;->K()Lcom/censivn/C3DEngine/api/element/info/ItemInfo;
+
+    move-result-object v1
+
+    instance-of v1, v1, Lcom/censivn/C3DEngine/api/element/info/shortcut/LauncherShortcutAppInfo;
+
+    if-eqz v1, :cond_not_hidden
+
+    invoke-virtual {v0}, Lcom/tsf/shell/f/i/b/e/g;->K()Lcom/censivn/C3DEngine/api/element/info/ItemInfo;
+
+    move-result-object v1
+
+    check-cast v1, Lcom/censivn/C3DEngine/api/element/info/shortcut/LauncherShortcutAppInfo;
+
+    iget-boolean v1, v1, Lcom/censivn/C3DEngine/api/element/info/shortcut/LauncherShortcutAppInfo;->isHide:Z
+
+    if-eqz v1, :cond_not_hidden
+
+    goto :goto_1
+
+    :cond_not_hidden
     .line 194
     iget-object v1, p0, Lcom/tsf/shell/f/f/a/a/d;->b:Lcom/tsf/shell/f/e/d;
 
