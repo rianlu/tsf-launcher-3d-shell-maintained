@@ -4,7 +4,7 @@
   "versionName": "3.9.4-r11",
   "tag": "v3.9.4-r11",
   "fileName": "tsf-launcher-maintained-3.9.4-r11.apk",
-  "sha256": "d1683a4f757ea8887290af4a370b1f89c64a403bce22092fdcc34c8abdea7bdb",
-  "changelog": "Fixed the sliding dock failing to reappear after being hidden and exiting App Drawer submenus. Filtered hidden apps out of the App Drawer search Recent row. Fixed an infinite Home/ShellActivity startup loop after resetting the desktop or restoring cross-device backups, added WAL sidecar cleanup on reset, and added an Import file button (SAF) to restore .config backups from any folder.",
-  "changelogZh": "修复依靠栏（停靠栏）隐藏后进出抽屉二级菜单导致无法再显示的问题；修复应用抽屉隐藏应用后查找页「最近打开」仍显示的问题；修复重置桌面与跨设备恢复备份后触发启动死循环无法进入桌面的问题并补齐 WAL 残留清理；恢复备份新增「从文件导入」支持系统文件选择器一键导入 .config 备份。"
+  "sha256": "5aa6927d9e7e96d2d01dc180ed95135fb30c10810778f2a05589dc453eee77b2",
+  "changelog": "Fixed the standard dock disappearing permanently when tapping its page indicator after opening Search or the desktop popup menu. Filtered hidden apps out of both the search overlay and desktop menu Recent app bars. Fixed an infinite Home/ShellActivity startup loop after resetting the desktop or restoring cross-device backups, added WAL sidecar cleanup on reset, and added an Import file button (SAF) to restore .config backups from any folder.",
+  "changelogZh": "修复下滑打开搜索页或桌面弹出菜单后点击停靠栏指示器导致停靠栏消失且无法恢复的问题；修复应用抽屉隐藏应用后查找页「最近打开」及桌面菜单顶部「最近使用的应用」仍显示的问题；修复重置桌面与跨设备恢复备份后触发启动死循环无法进入桌面的问题并补齐 WAL 残留清理；恢复备份新增「从文件导入」支持系统文件选择器一键导入 .config 备份。"
 }
