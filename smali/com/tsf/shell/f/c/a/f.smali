@@ -4061,13 +4061,14 @@
 
     if-eqz v0, :cond_1
 
-    const/4 v0, 0x0
-
-    iput-boolean v0, p0, Lcom/tsf/shell/f/c/a/f;->al:Z
-
     iget-boolean v0, p0, Lcom/tsf/shell/f/c/a/f;->Z:Z
 
     if-eqz v0, :cond_1
+
+    .line 1844
+    const/4 v0, 0x0
+
+    iput-boolean v0, p0, Lcom/tsf/shell/f/c/a/f;->al:Z
 
     .line 1848
     iget-object v0, p0, Lcom/tsf/shell/f/c/a/f;->t:Lcom/censivn/C3DEngine/b/f/j;

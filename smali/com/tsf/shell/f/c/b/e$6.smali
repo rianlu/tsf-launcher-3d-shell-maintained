@@ -57,6 +57,14 @@
 
     if-nez v0, :cond_0
 
+    iget-object v0, p0, Lcom/tsf/shell/f/c/b/e$6;->a:Lcom/tsf/shell/f/c/b/e;
+
+    invoke-virtual {v0}, Lcom/tsf/shell/f/c/b/e;->j()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
     .line 802
     sget-object v0, Lcom/tsf/shell/manager/a;->k:Lcom/tsf/shell/manager/d/a;
 
@@ -96,6 +104,14 @@
     move-result v0
 
     if-nez v0, :cond_0
+
+    iget-object v0, p0, Lcom/tsf/shell/f/c/b/e$6;->a:Lcom/tsf/shell/f/c/b/e;
+
+    invoke-virtual {v0}, Lcom/tsf/shell/f/c/b/e;->j()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
 
     .line 817
     sget-object v0, Lcom/tsf/shell/manager/a;->k:Lcom/tsf/shell/manager/d/a;

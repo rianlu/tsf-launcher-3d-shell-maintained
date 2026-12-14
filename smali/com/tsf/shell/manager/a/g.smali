@@ -438,9 +438,9 @@
 
     .prologue
     .line 235
-    iget-object v0, p0, Lcom/tsf/shell/manager/a/g;->c:Ljava/util/ArrayList;
+    iget-object v1, p0, Lcom/tsf/shell/manager/a/g;->c:Ljava/util/ArrayList;
 
-    invoke-virtual {v0}, Ljava/util/ArrayList;->clear()V
+    invoke-virtual {v1}, Ljava/util/ArrayList;->clear()V
 
     .line 237
     iget-object v0, p0, Lcom/tsf/shell/manager/a/g;->a:Ljava/util/ArrayList;
@@ -449,43 +449,55 @@
 
     move-result v0
 
-    .line 239
-    if-le p1, v0, :cond_0
-
-    move p1, v0
+    add-int/lit8 v0, v0, -0x1
 
     .line 241
-    :cond_0
-    const/4 v1, 0x0
-
     :goto_0
-    if-ge v1, p1, :cond_1
+    if-ltz v0, :cond_1
+
+    invoke-virtual {v1}, Ljava/util/ArrayList;->size()I
+
+    move-result v2
+
+    if-ge v2, p1, :cond_1
 
     .line 243
-    iget-object v2, p0, Lcom/tsf/shell/manager/a/g;->c:Ljava/util/ArrayList;
+    iget-object v2, p0, Lcom/tsf/shell/manager/a/g;->a:Ljava/util/ArrayList;
 
-    iget-object v3, p0, Lcom/tsf/shell/manager/a/g;->a:Ljava/util/ArrayList;
+    invoke-virtual {v2, v0}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
 
-    sub-int v4, v0, v1
+    move-result-object v2
 
-    add-int/lit8 v4, v4, -0x1
+    check-cast v2, Lcom/tsf/shell/f/i/b/e/g;
 
-    invoke-virtual {v3, v4}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
+    if-eqz v2, :cond_0
+
+    invoke-virtual {v2}, Lcom/tsf/shell/f/i/b/e/g;->K()Lcom/censivn/C3DEngine/api/element/info/ItemInfo;
 
     move-result-object v3
 
-    invoke-virtual {v2, v3}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+    instance-of v4, v3, Lcom/censivn/C3DEngine/api/element/info/shortcut/LauncherShortcutAppInfo;
+
+    if-eqz v4, :cond_add
+
+    check-cast v3, Lcom/censivn/C3DEngine/api/element/info/shortcut/LauncherShortcutAppInfo;
+
+    iget-boolean v4, v3, Lcom/censivn/C3DEngine/api/element/info/shortcut/LauncherShortcutAppInfo;->isHide:Z
+
+    if-nez v4, :cond_0
+
+    :cond_add
+    invoke-virtual {v1, v2}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
     .line 241
-    add-int/lit8 v1, v1, 0x1
+    :cond_0
+    add-int/lit8 v0, v0, -0x1
 
     goto :goto_0
 
     .line 247
     :cond_1
-    iget-object v0, p0, Lcom/tsf/shell/manager/a/g;->c:Ljava/util/ArrayList;
-
-    return-object v0
+    return-object v1
 .end method
 
 .method public a()V

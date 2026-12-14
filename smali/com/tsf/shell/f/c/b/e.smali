@@ -2017,18 +2017,7 @@
     .prologue
     const/4 v3, 0x1
 
-    .line 781
-    iget-boolean v0, p0, Lcom/tsf/shell/f/c/b/e;->o:Z
-
-    if-nez v0, :cond_1
-
-    .line 841
-    :cond_0
-    :goto_0
-    return-void
-
     .line 789
-    :cond_1
     iget-boolean v0, p0, Lcom/tsf/shell/f/c/b/e;->g:Z
 
     if-nez v0, :cond_0
@@ -2096,7 +2085,8 @@
 
     invoke-virtual {v0, v1}, Lcom/censivn/C3DEngine/b/f/j;->visible(Ljava/lang/Boolean;)V
 
-    goto :goto_0
+    :cond_0
+    return-void
 .end method
 
 .method public o()V

@@ -44,9 +44,18 @@
     .line 188
     iget-object v0, p0, Lcom/tsf/shell/f/e/j$1;->b:Lcom/tsf/shell/f/e/j;
 
+    invoke-static {v0}, Lcom/tsf/shell/f/e/j;->a(Lcom/tsf/shell/f/e/j;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_0
+
+    iget-object v0, p0, Lcom/tsf/shell/f/e/j$1;->b:Lcom/tsf/shell/f/e/j;
+
     invoke-virtual {v0}, Lcom/tsf/shell/f/e/j;->a()V
 
     .line 200
+    :cond_0
     return-void
 .end method
 
@@ -241,6 +250,29 @@
 
     .line 135
     :cond_0
+    iget-object v0, p0, Lcom/tsf/shell/f/e/j$1;->b:Lcom/tsf/shell/f/e/j;
+
+    const/4 v1, 0x0
+
+    invoke-static {v0, v1}, Lcom/tsf/shell/f/e/j;->b(Lcom/tsf/shell/f/e/j;Z)Z
+
+    invoke-static {v0, v1}, Lcom/tsf/shell/f/e/j;->a(Lcom/tsf/shell/f/e/j;Z)Z
+
+    sget-object v0, Lcom/tsf/shell/manager/a;->h:Lcom/tsf/shell/f/f/n;
+
+    if-eqz v0, :cond_reset_done
+
+    invoke-virtual {v0}, Lcom/tsf/shell/f/f/n;->s()Lcom/tsf/shell/f/f/n$c;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_reset_done
+
+    const/4 v1, 0x0
+
+    invoke-virtual {v0, v1}, Lcom/tsf/shell/f/f/n$c;->d(Landroid/view/MotionEvent;)V
+
+    :cond_reset_done
     iget-object v0, p0, Lcom/tsf/shell/f/e/j$1;->b:Lcom/tsf/shell/f/e/j;
 
     invoke-static {v0}, Lcom/tsf/shell/f/e/j;->e(Lcom/tsf/shell/f/e/j;)V

@@ -30,6 +30,7 @@
         }
     .end annotation
 
+    .line 26
     iput-object p1, p0, Lcom/tsf/shell/dock/DockInset$1;->val$activity:Landroid/app/Activity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -42,9 +43,11 @@
 .method public run()V
     .locals 1
 
+    .line 29
     iget-object v0, p0, Lcom/tsf/shell/dock/DockInset$1;->val$activity:Landroid/app/Activity;
 
     invoke-static {v0}, Lcom/tsf/shell/dock/DockInset;->apply(Landroid/app/Activity;)V
 
+    .line 30
     return-void
 .end method

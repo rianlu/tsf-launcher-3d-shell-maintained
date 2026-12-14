@@ -2749,6 +2749,15 @@
     .line 1857
     invoke-direct {p0}, Lcom/tsf/shell/f/f/n;->ag()V
 
+    iget-object v0, p0, Lcom/tsf/shell/f/f/n;->x:Lcom/tsf/shell/f/f/n$c;
+
+    if-eqz v0, :cond_reset_done
+
+    const/4 v1, 0x0
+
+    invoke-virtual {v0, v1}, Lcom/tsf/shell/f/f/n$c;->d(Landroid/view/MotionEvent;)V
+
+    :cond_reset_done
     .line 1859
     invoke-static {}, Lcom/censivn/C3DEngine/a/d;->d()Lcom/censivn/C3DEngine/a/d;
 
