@@ -7,8 +7,8 @@ sdkInfo:
   minSdkVersion: 21
   targetSdkVersion: 28
 versionInfo:
-  versionCode: 30915
-  versionName: 3.9.4-r11
+  versionCode: 30916
+  versionName: 3.9.4-r12
 resourcesInfo:
   packageId: 127
   keepRawValues: true

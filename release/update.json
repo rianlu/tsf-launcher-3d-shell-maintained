@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "versionCode": 30915,
-  "versionName": "3.9.4-r11",
-  "tag": "v3.9.4-r11",
-  "fileName": "tsf-launcher-maintained-3.9.4-r11.apk",
-  "sha256": "5aa6927d9e7e96d2d01dc180ed95135fb30c10810778f2a05589dc453eee77b2",
-  "changelog": "Fixed the standard dock disappearing permanently when tapping its page indicator after opening Search or the desktop popup menu. Filtered hidden apps out of both the search overlay and desktop menu Recent app bars. Fixed an infinite Home/ShellActivity startup loop after resetting the desktop or restoring cross-device backups, added WAL sidecar cleanup on reset, and added an Import file button (SAF) to restore .config backups from any folder.",
-  "changelogZh": "修复下滑打开搜索页或桌面弹出菜单后点击停靠栏指示器导致停靠栏消失且无法恢复的问题；修复应用抽屉隐藏应用后查找页「最近打开」及桌面菜单顶部「最近使用的应用」仍显示的问题；修复重置桌面与跨设备恢复备份后触发启动死循环无法进入桌面的问题并补齐 WAL 残留清理；恢复备份新增「从文件导入」支持系统文件选择器一键导入 .config 备份。"
+  "versionCode": 30916,
+  "versionName": "3.9.4-r12",
+  "tag": "v3.9.4-r12",
+  "fileName": "tsf-launcher-maintained-3.9.4-r12.apk",
+  "sha256": "30030454d51d3f29ff29675e92a0a85b4b726ac1fee2643f24f5cbdd99a5a9eb",
+  "changelog": "Added Lock decorations to the Add decorations panel. Fixed stale notification badges in the app drawer and Add applications panel. Fixed Message widget refresh and removed its 50-message limit; this requires the updated Message widget.",
+  "changelogZh": "新增\"锁定装饰品\", 可在添加装饰品面板开启. 修复应用抽屉和添加应用面板的消息红点残留. 修复短信小部件自动刷新并移除 50 条限制, 此项需要同步更新 Message 小部件."
 }
