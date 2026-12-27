@@ -117,6 +117,15 @@
 
     .prologue
     :try_start_0
+    invoke-static {}, Lcom/tsf/shell/manager/bind/a;->c()Lcom/tsf/shell/manager/a/a;
+
+    move-result-object v0
+
+    if-eqz v0, :sync_desktop_badges
+
+    invoke-virtual {v0}, Lcom/tsf/shell/manager/a/a;->refreshNotificationBadges()V
+
+    :sync_desktop_badges
     new-instance v0, Ljava/util/HashMap;
 
     invoke-direct {v0}, Ljava/util/HashMap;-><init>()V

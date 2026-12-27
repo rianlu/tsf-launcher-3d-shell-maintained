@@ -223,6 +223,14 @@
     return-void
 .end method
 
+.method public recordUnreadCount(I)V
+    .locals 0
+
+    iput p1, p0, Lcom/tsf/shell/manager/a/f;->i:I
+
+    return-void
+.end method
+
 .method final a(Landroid/content/ComponentName;I)V
     .locals 2
 

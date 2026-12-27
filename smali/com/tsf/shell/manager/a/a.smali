@@ -552,6 +552,60 @@
     return-object v0
 .end method
 
+.method public refreshNotificationBadges()V
+    .locals 3
+
+    new-instance v0, Ljava/util/HashSet;
+
+    invoke-direct {v0}, Ljava/util/HashSet;-><init>()V
+
+    iget-object v1, p0, Lcom/tsf/shell/manager/a/a;->a:Ljava/util/ArrayList;
+
+    invoke-virtual {v0, v1}, Ljava/util/HashSet;->addAll(Ljava/util/Collection;)Z
+
+    iget-object v1, p0, Lcom/tsf/shell/manager/a/a;->i:Ljava/util/ArrayList;
+
+    invoke-virtual {v0, v1}, Ljava/util/HashSet;->addAll(Ljava/util/Collection;)Z
+
+    invoke-virtual {v0}, Ljava/util/HashSet;->iterator()Ljava/util/Iterator;
+
+    move-result-object v0
+
+    :sync_next_badge
+    invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v1
+
+    if-eqz v1, :badges_synced
+
+    invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, Lcom/tsf/shell/manager/a/f;
+
+    if-eqz v1, :sync_next_badge
+
+    iget-object v2, v1, Lcom/tsf/shell/manager/a/f;->b:Landroid/content/ComponentName;
+
+    if-eqz v2, :sync_next_badge
+
+    invoke-virtual {v2}, Landroid/content/ComponentName;->getPackageName()Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-static {v2}, Lcom/tsf/shell/services/NotificationBadgeService;->a(Ljava/lang/String;)I
+
+    move-result v2
+
+    invoke-virtual {v1, v2}, Lcom/tsf/shell/manager/a/f;->a(I)V
+
+    goto :sync_next_badge
+
+    :badges_synced
+    return-void
+.end method
+
 .method public a(Landroid/content/Context;Ljava/lang/String;)V
     .locals 4
 

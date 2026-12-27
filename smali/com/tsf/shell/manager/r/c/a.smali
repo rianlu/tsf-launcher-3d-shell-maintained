@@ -688,9 +688,9 @@
     :cond_2
     invoke-virtual {p2}, Lcom/tsf/shell/manager/a/f;->h()I
 
-    move-result v0
+    move-result v10
 
-    if-eqz v0, :cond_4
+    if-eqz v10, :cond_4
 
     .line 268
     new-instance v0, Lcom/tsf/shell/manager/o/a/a;
@@ -713,11 +713,7 @@
     invoke-virtual {v0, v1}, Lcom/tsf/shell/manager/o/a/a;->d(Z)V
 
     .line 274
-    invoke-virtual {p2}, Lcom/tsf/shell/manager/a/f;->h()I
-
-    move-result v1
-
-    invoke-static {v1}, Ljava/lang/Integer;->toString(I)Ljava/lang/String;
+    invoke-static {v10}, Ljava/lang/Integer;->toString(I)Ljava/lang/String;
 
     move-result-object v1
 
@@ -862,6 +858,8 @@
     .line 294
     :cond_4
     invoke-static {v4}, Lcom/tsf/shell/f/i/b/e/b;->a(Landroid/graphics/Bitmap;)V
+
+    invoke-virtual {p2, v10}, Lcom/tsf/shell/manager/a/f;->recordUnreadCount(I)V
 
     .line 300
     return-object v4
