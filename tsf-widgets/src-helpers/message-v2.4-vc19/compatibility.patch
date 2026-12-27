@@ -1,0 +1,389 @@
+--- a/smali/com/tsf/shell/widget/message/service/MessageService.smali
++++ b/smali/com/tsf/shell/widget/message/service/MessageService.smali
+@@ -25,0 +26,2 @@
++
++.field private mModernObserver:Lcom/tsf/shell/widget/message/service/MessageServiceObserver;
+@@ -103,2 +105 @@
+-    .line 78
+-    new-instance v0, Lcom/tsf/shell/widget/message/service/MessageService$SMSObserver;
++    new-instance v0, Lcom/tsf/shell/widget/message/service/MessageServiceObserver;
+@@ -108 +109 @@
+-    invoke-direct {v0, p0, v1}, Lcom/tsf/shell/widget/message/service/MessageService$SMSObserver;-><init>(Lcom/tsf/shell/widget/message/service/MessageService;Landroid/os/Handler;)V
++    invoke-direct {v0, p0, v1}, Lcom/tsf/shell/widget/message/service/MessageServiceObserver;-><init>(Landroid/content/Context;Landroid/os/Handler;)V
+@@ -110 +111 @@
+-    iput-object v0, p0, Lcom/tsf/shell/widget/message/service/MessageService;->mSMSObserver:Lcom/tsf/shell/widget/message/service/MessageService$SMSObserver;
++    iput-object v0, p0, Lcom/tsf/shell/widget/message/service/MessageService;->mModernObserver:Lcom/tsf/shell/widget/message/service/MessageServiceObserver;
+@@ -112,16 +113 @@
+-    .line 80
+-    invoke-virtual {p0}, Lcom/tsf/shell/widget/message/service/MessageService;->getContentResolver()Landroid/content/ContentResolver;
+-
+-    move-result-object v0
+-
+-    const-string v1, "content://mms-sms"
+-
+-    invoke-static {v1}, Landroid/net/Uri;->parse(Ljava/lang/String;)Landroid/net/Uri;
+-
+-    move-result-object v1
+-
+-    const/4 v2, 0x0
+-
+-    iget-object v3, p0, Lcom/tsf/shell/widget/message/service/MessageService;->mSMSObserver:Lcom/tsf/shell/widget/message/service/MessageService$SMSObserver;
+-
+-    invoke-virtual {v0, v1, v2, v3}, Landroid/content/ContentResolver;->registerContentObserver(Landroid/net/Uri;ZLandroid/database/ContentObserver;)V
++    invoke-virtual {v0}, Lcom/tsf/shell/widget/message/service/MessageServiceObserver;->register()V
+@@ -167,0 +154,15 @@
++
++.method public onDestroy()V
++    .locals 1
++
++    iget-object v0, p0, Lcom/tsf/shell/widget/message/service/MessageService;->mModernObserver:Lcom/tsf/shell/widget/message/service/MessageServiceObserver;
++
++    if-eqz v0, :observer_closed
++
++    invoke-virtual {v0}, Lcom/tsf/shell/widget/message/service/MessageServiceObserver;->close()V
++
++    :observer_closed
++    invoke-super {p0}, Landroid/app/Service;->onDestroy()V
++
++    return-void
++.end method
+--- a/smali/com/tsf/shell/widget/message/service/Client.smali
++++ b/smali/com/tsf/shell/widget/message/service/Client.smali
+@@ -160 +160 @@
+-    invoke-interface {p1, v1}, Lcom/tsf/shell/widget/message/service/Client$ServRunnable;->run(Lcom/tsf/shell/widget/message/service/MessageInterface;)V
++    invoke-static {p1, v1}, Lcom/tsf/shell/widget/message/service/MessageWorker;->execute(Lcom/tsf/shell/widget/message/service/Client$ServRunnable;Lcom/tsf/shell/widget/message/service/MessageInterface;)V
+@@ -326 +326 @@
+-    invoke-interface {v1, v2}, Lcom/tsf/shell/widget/message/service/Client$ServRunnable;->run(Lcom/tsf/shell/widget/message/service/MessageInterface;)V
++    invoke-static {v1, v2}, Lcom/tsf/shell/widget/message/service/MessageWorker;->execute(Lcom/tsf/shell/widget/message/service/Client$ServRunnable;Lcom/tsf/shell/widget/message/service/MessageInterface;)V
+--- a/smali/com/tsf/shell/widget/message/service/SMSReader.smali
++++ b/smali/com/tsf/shell/widget/message/service/SMSReader.smali
+@@ -3294 +3294 @@
+-    const-string v8, "date desc"
++    const-string v8, "date DESC, _id DESC"
+@@ -3389 +3389 @@
+-    if-eqz v6, :cond_2
++    if-eqz v6, :goto_1
+--- a/smali/com/tsf/shell/widget/message/MessageWidget$1.smali
++++ b/smali/com/tsf/shell/widget/message/MessageWidget$1.smali
+@@ -126,0 +127,2 @@
++    invoke-static {}, Lcom/tsf/shell/widget/message/MessageWidget;->onMessageChange()V
++
+--- a/smali/com/tsf/shell/widget/message/paper/CacheManager$3.smali
++++ b/smali/com/tsf/shell/widget/message/paper/CacheManager$3.smali
+@@ -51,2 +51 @@
+-    .locals 7
+-    .param p1, "si"    # Lcom/tsf/shell/widget/message/service/MessageInterface;
++    .locals 4
+@@ -54,13 +53,2 @@
+-    .prologue
+-    .line 232
+-    :try_start_0
+-    const-string v4, "=============SynchronousMessage================"
+-
+-    invoke-static {v4}, Lcom/tsf/shell/widget/message/Log;->e(Ljava/lang/String;)V
+-
+-    .line 234
+-    const/4 v4, 0x0
+-
+-    const/16 v5, 0x32
+-
+-    invoke-interface {p1, v4, v5}, Lcom/tsf/shell/widget/message/service/MessageInterface;->getMessgae(II)[B
++    :try_start_sync
++    invoke-static {p1}, Lcom/tsf/shell/widget/message/service/MessageHistoryLoader;->load(Lcom/tsf/shell/widget/message/service/MessageInterface;)[Lcom/tsf/shell/widget/message/paper/MessageItem;
+@@ -70,3 +58 @@
+-    .line 236
+-    .local v0, "b":[B
+-    invoke-static {}, Lcom/tsf/shell/widget/message/paper/CacheManager;->access$2()Ljava/lang/Object;
++    new-instance v1, Lcom/tsf/shell/widget/message/paper/CacheManager$3$1;
+@@ -74 +60 @@
+-    move-result-object v5
++    invoke-direct {v1, p0, v0}, Lcom/tsf/shell/widget/message/paper/CacheManager$3$1;-><init>(Lcom/tsf/shell/widget/message/paper/CacheManager$3;[Lcom/tsf/shell/widget/message/paper/MessageItem;)V
+@@ -76,3 +62 @@
+-    monitor-enter v5
+-    :try_end_0
+-    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
++    sget-object v2, Lcom/tsf/shell/widget/message/MessageWidget;->mVMessageQueueManager:Lcom/censivn/C3DEngine/api/message/VMessageQueueManager;
+@@ -80,3 +64 @@
+-    .line 238
+-    :try_start_1
+-    iget-object v6, p0, Lcom/tsf/shell/widget/message/paper/CacheManager$3;->this$0:Lcom/tsf/shell/widget/message/paper/CacheManager;
++    sget v3, Lcom/censivn/C3DEngine/api/message/VMessageQueueManager;->TYPE_GL_THREAD:I
+@@ -84 +66,3 @@
+-    invoke-static {v0}, Lcom/tsf/shell/widget/message/service/SMSReader;->BuffToObject([B)Ljava/lang/Object;
++    invoke-virtual {v2, v1, v3}, Lcom/censivn/C3DEngine/api/message/VMessageQueueManager;->post(Ljava/lang/Runnable;I)V
++    :try_end_sync
++    .catch Ljava/lang/Exception; {:try_start_sync .. :try_end_sync} :catch_sync
+@@ -86,83 +69,0 @@
+-    move-result-object v4
+-
+-    check-cast v4, [Lcom/tsf/shell/widget/message/paper/MessageItem;
+-
+-    invoke-static {v6, v4}, Lcom/tsf/shell/widget/message/paper/CacheManager;->access$3(Lcom/tsf/shell/widget/message/paper/CacheManager;[Lcom/tsf/shell/widget/message/paper/MessageItem;)V
+-
+-    .line 236
+-    monitor-exit v5
+-    :try_end_1
+-    .catchall {:try_start_1 .. :try_end_1} :catchall_0
+-
+-    .line 242
+-    const/4 v3, 0x0
+-
+-    .line 244
+-    .local v3, "size":I
+-    :try_start_2
+-    iget-object v4, p0, Lcom/tsf/shell/widget/message/paper/CacheManager$3;->this$0:Lcom/tsf/shell/widget/message/paper/CacheManager;
+-
+-    invoke-static {v4}, Lcom/tsf/shell/widget/message/paper/CacheManager;->access$4(Lcom/tsf/shell/widget/message/paper/CacheManager;)[Lcom/tsf/shell/widget/message/paper/MessageItem;
+-
+-    move-result-object v4
+-
+-    if-eqz v4, :cond_0
+-
+-    .line 246
+-    iget-object v4, p0, Lcom/tsf/shell/widget/message/paper/CacheManager$3;->this$0:Lcom/tsf/shell/widget/message/paper/CacheManager;
+-
+-    invoke-static {v4}, Lcom/tsf/shell/widget/message/paper/CacheManager;->access$4(Lcom/tsf/shell/widget/message/paper/CacheManager;)[Lcom/tsf/shell/widget/message/paper/MessageItem;
+-
+-    move-result-object v4
+-
+-    array-length v3, v4
+-
+-    .line 250
+-    :cond_0
+-    new-instance v2, Lcom/tsf/shell/widget/message/paper/CacheManager$3$1;
+-
+-    invoke-direct {v2, p0}, Lcom/tsf/shell/widget/message/paper/CacheManager$3$1;-><init>(Lcom/tsf/shell/widget/message/paper/CacheManager$3;)V
+-
+-    .line 261
+-    .local v2, "rrr":Ljava/lang/Runnable;
+-    sget-object v4, Lcom/tsf/shell/widget/message/MessageWidget;->mVMessageQueueManager:Lcom/censivn/C3DEngine/api/message/VMessageQueueManager;
+-
+-    sget v5, Lcom/censivn/C3DEngine/api/message/VMessageQueueManager;->TYPE_GL_THREAD:I
+-
+-    invoke-virtual {v4, v2, v5}, Lcom/censivn/C3DEngine/api/message/VMessageQueueManager;->post(Ljava/lang/Runnable;I)V
+-
+-    .line 263
+-    iget-object v4, p0, Lcom/tsf/shell/widget/message/paper/CacheManager$3;->this$0:Lcom/tsf/shell/widget/message/paper/CacheManager;
+-
+-    invoke-static {v4}, Lcom/tsf/shell/widget/message/paper/CacheManager;->access$5(Lcom/tsf/shell/widget/message/paper/CacheManager;)Lcom/tsf/shell/widget/message/paper/CacheManager$onTextureCreateListener;
+-
+-    move-result-object v4
+-
+-    if-eqz v4, :cond_1
+-
+-    .line 265
+-    iget-object v4, p0, Lcom/tsf/shell/widget/message/paper/CacheManager$3;->this$0:Lcom/tsf/shell/widget/message/paper/CacheManager;
+-
+-    invoke-static {v4}, Lcom/tsf/shell/widget/message/paper/CacheManager;->access$5(Lcom/tsf/shell/widget/message/paper/CacheManager;)Lcom/tsf/shell/widget/message/paper/CacheManager$onTextureCreateListener;
+-
+-    move-result-object v4
+-
+-    invoke-interface {v4, v3}, Lcom/tsf/shell/widget/message/paper/CacheManager$onTextureCreateListener;->onMessageSizeChange(I)V
+-
+-    .line 267
+-    iget-object v4, p0, Lcom/tsf/shell/widget/message/paper/CacheManager$3;->this$0:Lcom/tsf/shell/widget/message/paper/CacheManager;
+-
+-    invoke-static {v4}, Lcom/tsf/shell/widget/message/paper/CacheManager;->access$5(Lcom/tsf/shell/widget/message/paper/CacheManager;)Lcom/tsf/shell/widget/message/paper/CacheManager$onTextureCreateListener;
+-
+-    move-result-object v4
+-
+-    invoke-interface {v4}, Lcom/tsf/shell/widget/message/paper/CacheManager$onTextureCreateListener;->onRequestSync()V
+-    :try_end_2
+-    .catch Ljava/lang/Exception; {:try_start_2 .. :try_end_2} :catch_0
+-
+-    .line 277
+-    .end local v0    # "b":[B
+-    .end local v2    # "rrr":Ljava/lang/Runnable;
+-    .end local v3    # "size":I
+-    :cond_1
+-    :goto_0
+@@ -171,4 +72,2 @@
+-    .line 236
+-    .restart local v0    # "b":[B
+-    :catchall_0
+-    move-exception v4
++    :catch_sync
++    move-exception v0
+@@ -176,4 +75 @@
+-    :try_start_3
+-    monitor-exit v5
+-    :try_end_3
+-    .catchall {:try_start_3 .. :try_end_3} :catchall_0
++    const-string v1, "TSFMessage"
+@@ -181,4 +77 @@
+-    :try_start_4
+-    throw v4
+-    :try_end_4
+-    .catch Ljava/lang/Exception; {:try_start_4 .. :try_end_4} :catch_0
++    const-string v2, "SMS history synchronization failed"
+@@ -186,4 +79 @@
+-    .line 271
+-    .end local v0    # "b":[B
+-    :catch_0
+-    move-exception v1
++    invoke-static {v1, v2, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
+@@ -191,5 +81 @@
+-    .line 273
+-    .local v1, "e":Ljava/lang/Exception;
+-    invoke-virtual {v1}, Ljava/lang/Exception;->printStackTrace()V
+-
+-    goto :goto_0
++    return-void
+--- a/smali/com/tsf/shell/widget/message/paper/CacheManager$3$1.smali
++++ b/smali/com/tsf/shell/widget/message/paper/CacheManager$3$1.smali
+@@ -22,0 +23,2 @@
++.field private final items:[Lcom/tsf/shell/widget/message/paper/MessageItem;
++
+@@ -25 +27 @@
+-.method constructor <init>(Lcom/tsf/shell/widget/message/paper/CacheManager$3;)V
++.method constructor <init>(Lcom/tsf/shell/widget/message/paper/CacheManager$3;[Lcom/tsf/shell/widget/message/paper/MessageItem;)V
+@@ -32,0 +35,2 @@
++    iput-object p2, p0, Lcom/tsf/shell/widget/message/paper/CacheManager$3$1;->items:[Lcom/tsf/shell/widget/message/paper/MessageItem;
++
+@@ -41 +45 @@
+-    .locals 1
++    .locals 4
+@@ -43,2 +46,0 @@
+-    .prologue
+-    .line 255
+@@ -50,0 +53,15 @@
++    iget-object v1, p0, Lcom/tsf/shell/widget/message/paper/CacheManager$3$1;->items:[Lcom/tsf/shell/widget/message/paper/MessageItem;
++
++    invoke-static {}, Lcom/tsf/shell/widget/message/paper/CacheManager;->access$2()Ljava/lang/Object;
++
++    move-result-object v2
++
++    monitor-enter v2
++
++    :try_start_publish
++    invoke-static {v0, v1}, Lcom/tsf/shell/widget/message/paper/CacheManager;->access$3(Lcom/tsf/shell/widget/message/paper/CacheManager;[Lcom/tsf/shell/widget/message/paper/MessageItem;)V
++
++    monitor-exit v2
++    :try_end_publish
++    .catchall {:try_start_publish .. :try_end_publish} :catchall_publish
++
+@@ -53 +70,13 @@
+-    .line 257
++    invoke-static {v0}, Lcom/tsf/shell/widget/message/paper/CacheManager;->access$5(Lcom/tsf/shell/widget/message/paper/CacheManager;)Lcom/tsf/shell/widget/message/paper/CacheManager$onTextureCreateListener;
++
++    move-result-object v2
++
++    if-eqz v2, :sync_done
++
++    array-length v3, v1
++
++    invoke-interface {v2, v3}, Lcom/tsf/shell/widget/message/paper/CacheManager$onTextureCreateListener;->onMessageSizeChange(I)V
++
++    invoke-interface {v2}, Lcom/tsf/shell/widget/message/paper/CacheManager$onTextureCreateListener;->onRequestSync()V
++
++    :sync_done
+@@ -54,0 +84,7 @@
++
++    :catchall_publish
++    move-exception v3
++
++    monitor-exit v2
++
++    throw v3
+--- a/smali/com/tsf/shell/widget/message/paper/textplant/PageNumber.smali
++++ b/smali/com/tsf/shell/widget/message/paper/textplant/PageNumber.smali
+@@ -14,0 +15,4 @@
++.field private footerTotal:I
++
++.field private footerTexture:Lcom/censivn/C3DEngine/api/element/TextureElement;
++
+@@ -62,3 +66 @@
+-    sget-object v0, Lcom/tsf/shell/widget/message/paper/PageNumTextures;->list:Ljava/util/List;
+-
+-    invoke-interface {v0, v1}, Ljava/util/List;->get(I)Ljava/lang/Object;
++    invoke-static {v1}, Lcom/tsf/shell/widget/message/paper/PageNumTextures;->get(I)Lcom/censivn/C3DEngine/api/element/TextureElement;
+@@ -67,2 +68,0 @@
+-
+-    check-cast v0, Lcom/censivn/C3DEngine/api/element/TextureElement;
+@@ -166,4 +166,2 @@
+-    .locals 2
+-
+-    .prologue
+-    .line 41
++    .locals 3
++
+@@ -174,5 +172,27 @@
+-    if-lt v0, v1, :cond_1
+-
+-    .line 63
+-    :cond_0
+-    :goto_0
++    if-ge v0, v1, :draw_done
++
++    if-ltz v0, :draw_done
++
++    invoke-static {v0}, Lcom/tsf/shell/widget/message/paper/PageNumTextures;->get(I)Lcom/censivn/C3DEngine/api/element/TextureElement;
++
++    move-result-object v0
++
++    iget-object v1, p0, Lcom/tsf/shell/widget/message/paper/textplant/PageNumber;->footerTexture:Lcom/censivn/C3DEngine/api/element/TextureElement;
++
++    if-ne v0, v1, :refresh_footer
++
++    iget v1, p0, Lcom/tsf/shell/widget/message/paper/textplant/PageNumber;->footerTotal:I
++
++    sget v2, Lcom/tsf/shell/widget/message/paper/PaperRecangle;->MessageSize:I
++
++    if-eq v1, v2, :draw_current
++
++    :refresh_footer
++    iget-object v1, p0, Lcom/tsf/shell/widget/message/paper/textplant/PageNumber;->mCacheItem:Lcom/tsf/shell/widget/message/paper/CacheItem;
++
++    invoke-virtual {p0, v1}, Lcom/tsf/shell/widget/message/paper/textplant/PageNumber;->refreshTexture(Lcom/tsf/shell/widget/message/paper/CacheItem;)V
++
++    :draw_current
++    invoke-super {p0}, Lcom/tsf/shell/widget/message/paper/textplant/PaperText;->superDraw()V
++
++    :draw_done
+@@ -180,21 +199,0 @@
+-
+-    .line 46
+-    :cond_1
+-    iget v0, p0, Lcom/tsf/shell/widget/message/paper/textplant/PageNumber;->id:I
+-
+-    if-ltz v0, :cond_0
+-
+-    iget v0, p0, Lcom/tsf/shell/widget/message/paper/textplant/PageNumber;->id:I
+-
+-    sget-object v1, Lcom/tsf/shell/widget/message/paper/PageNumTextures;->list:Ljava/util/List;
+-
+-    invoke-interface {v1}, Ljava/util/List;->size()I
+-
+-    move-result v1
+-
+-    if-ge v0, v1, :cond_0
+-
+-    .line 61
+-    invoke-super {p0}, Lcom/tsf/shell/widget/message/paper/textplant/PaperText;->superDraw()V
+-
+-    goto :goto_0
+@@ -543,5 +542 @@
+-    sget-object v2, Lcom/tsf/shell/widget/message/paper/PageNumTextures;->list:Ljava/util/List;
+-
+-    invoke-interface {v2}, Ljava/util/List;->size()I
+-
+-    move-result v2
++    sget v2, Lcom/tsf/shell/widget/message/paper/PaperRecangle;->MessageSize:I
+@@ -551 +545,0 @@
+-    .line 87
+@@ -556 +549,0 @@
+-    .line 75
+@@ -558,5 +551 @@
+-    sget-object v1, Lcom/tsf/shell/widget/message/paper/PageNumTextures;->list:Ljava/util/List;
+-
+-    iget v2, p0, Lcom/tsf/shell/widget/message/paper/textplant/PageNumber;->id:I
+-
+-    invoke-interface {v1, v2}, Ljava/util/List;->get(I)Ljava/lang/Object;
++    invoke-static {v1}, Lcom/tsf/shell/widget/message/paper/PageNumTextures;->get(I)Lcom/censivn/C3DEngine/api/element/TextureElement;
+@@ -566 +555,5 @@
+-    check-cast v0, Lcom/censivn/C3DEngine/api/element/TextureElement;
++    iput-object v0, p0, Lcom/tsf/shell/widget/message/paper/textplant/PageNumber;->footerTexture:Lcom/censivn/C3DEngine/api/element/TextureElement;
++
++    sget v1, Lcom/tsf/shell/widget/message/paper/PaperRecangle;->MessageSize:I
++
++    iput v1, p0, Lcom/tsf/shell/widget/message/paper/textplant/PageNumber;->footerTotal:I
