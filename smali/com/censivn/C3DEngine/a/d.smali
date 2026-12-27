@@ -565,6 +565,16 @@
     :cond_0
     iget-object v0, p0, Lcom/censivn/C3DEngine/a/d;->c:Lcom/censivn/C3DEngine/b/d/a;
 
+    iget-object v0, v0, Lcom/censivn/C3DEngine/b/d/a;->c:Lcom/censivn/C3DEngine/b/f/i;
+
+    invoke-static {v0}, Lcom/tsf/shell/f/i/b;->isDecorationInteractionLocked(Lcom/censivn/C3DEngine/b/f/i;)Z
+
+    move-result v0
+
+    if-nez v0, :goto_0
+
+    iget-object v0, p0, Lcom/censivn/C3DEngine/a/d;->c:Lcom/censivn/C3DEngine/b/d/a;
+
     invoke-virtual {v0, p1}, Lcom/censivn/C3DEngine/b/d/a;->k(Landroid/view/MotionEvent;)V
 
     goto :goto_0
@@ -885,6 +895,16 @@
 
     .line 515
     :cond_0
+    iget-object v0, p0, Lcom/censivn/C3DEngine/a/d;->c:Lcom/censivn/C3DEngine/b/d/a;
+
+    iget-object v0, v0, Lcom/censivn/C3DEngine/b/d/a;->c:Lcom/censivn/C3DEngine/b/f/i;
+
+    invoke-static {v0}, Lcom/tsf/shell/f/i/b;->isDecorationInteractionLocked(Lcom/censivn/C3DEngine/b/f/i;)Z
+
+    move-result v0
+
+    if-nez v0, :goto_0
+
     iget-object v0, p0, Lcom/censivn/C3DEngine/a/d;->c:Lcom/censivn/C3DEngine/b/d/a;
 
     invoke-virtual {v0, p1}, Lcom/censivn/C3DEngine/b/d/a;->a(Landroid/view/MotionEvent;)V

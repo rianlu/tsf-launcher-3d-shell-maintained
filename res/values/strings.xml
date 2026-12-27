@@ -877,4 +877,5 @@ you have read and understood the"</string>
     <string name="maintained_version_label">Maintained version</string>
     <string name="smart_menu_favorites_empty">Star contacts to show them here</string>
     <string name="widget_autostart_hint">If this widget does not refresh after restart, allow it to start automatically in system settings.</string>
+    <string name="lock_decorations">Lock decorations</string>
 </resources>

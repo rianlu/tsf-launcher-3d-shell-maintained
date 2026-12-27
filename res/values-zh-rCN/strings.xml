@@ -878,4 +878,5 @@
     <string name="maintained_version_label">维护版本</string>
     <string name="smart_menu_favorites_empty">给联系人加星标后显示在这里</string>
     <string name="widget_autostart_hint">如果小部件重启后不刷新, 请到系统设置中允许对应小部件自启动.</string>
+    <string name="lock_decorations">锁定装饰品</string>
 </resources>

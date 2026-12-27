@@ -996,6 +996,40 @@
     return v0
 .end method
 
+.method public static decorationsLocked()Z
+    .locals 3
+
+    invoke-static {}, Lcom/tsf/shell/manager/b/e;->aD()Landroid/content/SharedPreferences;
+
+    move-result-object v0
+
+    const-string v1, "decorations_locked"
+
+    const/4 v2, 0x0
+
+    invoke-interface {v0, v1, v2}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
+
+    move-result v0
+
+    return v0
+.end method
+
+.method public static setDecorationsLocked(Z)V
+    .locals 2
+
+    invoke-static {}, Lcom/tsf/shell/manager/b/e;->aC()Landroid/content/SharedPreferences$Editor;
+
+    move-result-object v0
+
+    const-string v1, "decorations_locked"
+
+    invoke-interface {v0, v1, p0}, Landroid/content/SharedPreferences$Editor;->putBoolean(Ljava/lang/String;Z)Landroid/content/SharedPreferences$Editor;
+
+    invoke-interface {v0}, Landroid/content/SharedPreferences$Editor;->commit()Z
+
+    return-void
+.end method
+
 .method public static aC()Landroid/content/SharedPreferences$Editor;
     .locals 1
 

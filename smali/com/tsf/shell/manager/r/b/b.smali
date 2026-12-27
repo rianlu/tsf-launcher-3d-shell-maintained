@@ -14,6 +14,8 @@
 
 .field private e:Lcom/censivn/C3DEngine/b/f/j;
 
+.field private decorationLock:Lcom/tsf/shell/f/e/g/a/a$a;
+
 
 # direct methods
 .method public constructor <init>(Lcom/tsf/shell/manager/r/b/a;Ljava/lang/String;)V
@@ -51,7 +53,7 @@
     invoke-direct {v1, p0}, Lcom/tsf/shell/manager/r/b/b$4;-><init>(Lcom/tsf/shell/manager/r/b/b;)V
 
     .line 129
-    new-instance v3, Lcom/tsf/shell/f/e/g/a/a$a;
+    new-instance v3, Lcom/tsf/shell/manager/r/b/b$DecorationFunction;
 
     sget v4, Lcom/tsf/b$d;->widget_menu_decoration_floating:I
 
@@ -61,14 +63,14 @@
 
     move-result-object v5
 
-    invoke-direct {v3, v4, v5, v1}, Lcom/tsf/shell/f/e/g/a/a$a;-><init>(ILjava/lang/String;Lcom/tsf/shell/f/e/g/a/a$a$a;)V
+    invoke-direct {v3, v4, v5, v1}, Lcom/tsf/shell/manager/r/b/b$DecorationFunction;-><init>(ILjava/lang/String;Lcom/tsf/shell/f/e/g/a/a$a$a;)V
 
     sput-object v3, Lcom/tsf/shell/manager/r/c/b;->e:Lcom/tsf/shell/f/e/g/a/a$a;
 
     iput-object v3, p0, Lcom/tsf/shell/manager/r/b/b;->b:Lcom/tsf/shell/f/e/g/a/a$a;
 
     .line 131
-    new-instance v1, Lcom/tsf/shell/f/e/g/a/a$a;
+    new-instance v1, Lcom/tsf/shell/manager/r/b/b$DecorationFunction;
 
     sget v3, Lcom/tsf/b$d;->widget_menu_setting:I
 
@@ -78,7 +80,7 @@
 
     move-result-object v4
 
-    invoke-direct {v1, v3, v4, v2}, Lcom/tsf/shell/f/e/g/a/a$a;-><init>(ILjava/lang/String;Lcom/tsf/shell/f/e/g/a/a$a$a;)V
+    invoke-direct {v1, v3, v4, v2}, Lcom/tsf/shell/manager/r/b/b$DecorationFunction;-><init>(ILjava/lang/String;Lcom/tsf/shell/f/e/g/a/a$a$a;)V
 
     sput-object v1, Lcom/tsf/shell/manager/r/c/b;->f:Lcom/tsf/shell/f/e/g/a/a$a;
 
@@ -95,6 +97,26 @@
     invoke-virtual {v0, v1}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
     .line 137
+    new-instance v1, Lcom/tsf/shell/manager/r/b/b$DecorationFunction;
+
+    const v3, 0x7f0201b2
+
+    const v4, 0x7f08036c
+
+    invoke-static {v4}, Lcom/tsf/shell/utils/x;->c(I)Ljava/lang/String;
+
+    move-result-object v4
+
+    new-instance v2, Lcom/tsf/shell/manager/r/b/b$DecorationLock;
+
+    invoke-direct {v2}, Lcom/tsf/shell/manager/r/b/b$DecorationLock;-><init>()V
+
+    invoke-direct {v1, v3, v4, v2}, Lcom/tsf/shell/manager/r/b/b$DecorationFunction;-><init>(ILjava/lang/String;Lcom/tsf/shell/f/e/g/a/a$a$a;)V
+
+    iput-object v1, p0, Lcom/tsf/shell/manager/r/b/b;->decorationLock:Lcom/tsf/shell/f/e/g/a/a$a;
+
+    invoke-virtual {v0, v1}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+
     invoke-virtual {p0, v0}, Lcom/tsf/shell/manager/r/b/b;->setFunctions(Ljava/util/ArrayList;)V
 
     .line 141
@@ -285,5 +307,16 @@
     invoke-virtual {v0}, Lcom/tsf/shell/manager/r/b/c/e;->c()V
 
     .line 178
+    iget-object v0, p0, Lcom/tsf/shell/manager/r/b/b;->a:Lcom/tsf/shell/f/e/g/a/a$a;
+
+    invoke-virtual {v0}, Lcom/tsf/shell/f/e/g/a/a$a;->a()V
+
+    iget-object v0, p0, Lcom/tsf/shell/manager/r/b/b;->b:Lcom/tsf/shell/f/e/g/a/a$a;
+
+    invoke-virtual {v0}, Lcom/tsf/shell/f/e/g/a/a$a;->a()V
+
+    iget-object v0, p0, Lcom/tsf/shell/manager/r/b/b;->decorationLock:Lcom/tsf/shell/f/e/g/a/a$a;
+
+    invoke-virtual {v0}, Lcom/tsf/shell/f/e/g/a/a$a;->a()V
     return-void
 .end method

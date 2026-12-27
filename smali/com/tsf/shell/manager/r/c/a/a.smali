@@ -58,6 +58,8 @@
     .locals 3
 
     .prologue
+    invoke-virtual {p0, p1}, Lcom/tsf/shell/f/i/b;->setWidgetModel(Lcom/tsf/shell/f/i/c/g;)V
+
     .line 88
     if-eqz p1, :cond_0
 

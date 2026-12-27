@@ -65,6 +65,8 @@
 
 .field private y:Z
 
+.field private widgetModel:Lcom/tsf/shell/f/i/c/g;
+
 
 # direct methods
 .method public constructor <init>(Lcom/censivn/C3DEngine/api/element/info/ItemInfo;)V
@@ -159,6 +161,135 @@
 
 
 # virtual methods
+.method public final setWidgetModel(Lcom/tsf/shell/f/i/c/g;)V
+    .locals 0
+
+    iput-object p1, p0, Lcom/tsf/shell/f/i/b;->widgetModel:Lcom/tsf/shell/f/i/c/g;
+
+    return-void
+.end method
+
+.method public final isDecoration()Z
+    .locals 3
+
+    iget-object v0, p0, Lcom/tsf/shell/f/i/b;->widgetModel:Lcom/tsf/shell/f/i/c/g;
+
+    if-nez v0, :model_ready
+
+    iget-object v2, p0, Lcom/tsf/shell/f/i/b;->a:Lcom/censivn/C3DEngine/api/element/info/ItemInfo;
+
+    if-eqz v2, :not_decoration
+
+    iget-object v0, v2, Lcom/censivn/C3DEngine/api/element/info/ItemInfo;->packagename:Ljava/lang/String;
+
+    if-eqz v0, :widget_provider
+
+    invoke-virtual {v0}, Ljava/lang/String;->length()I
+
+    move-result v1
+
+    if-nez v1, :lookup_model
+
+    :widget_provider
+    instance-of v0, v2, Lcom/censivn/C3DEngine/api/element/info/LauncherAppWidgetInfo;
+
+    if-eqz v0, :not_decoration
+
+    check-cast v2, Lcom/censivn/C3DEngine/api/element/info/LauncherAppWidgetInfo;
+
+    iget-object v0, v2, Lcom/censivn/C3DEngine/api/element/info/LauncherAppWidgetInfo;->providerName:Landroid/content/ComponentName;
+
+    if-eqz v0, :not_decoration
+
+    invoke-virtual {v0}, Landroid/content/ComponentName;->getPackageName()Ljava/lang/String;
+
+    move-result-object v0
+
+    :lookup_model
+    sget-object v1, Lcom/tsf/shell/manager/a;->i:Lcom/tsf/shell/manager/r/c/e;
+
+    if-eqz v1, :not_decoration
+
+    invoke-virtual {v1, v0}, Lcom/tsf/shell/manager/r/c/e;->a(Ljava/lang/String;)Lcom/tsf/shell/f/i/c/g;
+
+    move-result-object v0
+
+    if-eqz v0, :not_decoration
+
+    iput-object v0, p0, Lcom/tsf/shell/f/i/b;->widgetModel:Lcom/tsf/shell/f/i/c/g;
+
+    :model_ready
+    iget v0, v0, Lcom/tsf/shell/f/i/c/g;->g:I
+
+    const/4 v1, 0x1
+
+    if-ne v0, v1, :not_decoration
+
+    return v1
+
+    :not_decoration
+    const/4 v0, 0x0
+
+    return v0
+.end method
+
+.method public final isDecorationLocked()Z
+    .locals 1
+
+    invoke-static {p0}, Lcom/tsf/shell/f/i/b;->isDecorationInteractionLocked(Lcom/censivn/C3DEngine/b/f/i;)Z
+
+    move-result v0
+
+    return v0
+.end method
+
+.method public static isDecorationInteractionLocked(Lcom/censivn/C3DEngine/b/f/i;)Z
+    .locals 2
+
+    invoke-static {}, Lcom/tsf/shell/manager/b/e;->decorationsLocked()Z
+
+    move-result v1
+
+    if-eqz v1, :interaction_unlocked
+
+    move-object v0, p0
+
+    :check_owner
+    if-eqz v0, :interaction_unlocked
+
+    instance-of v1, v0, Lcom/tsf/shell/f/i/b;
+
+    if-eqz v1, :check_parent
+
+    check-cast v0, Lcom/tsf/shell/f/i/b;
+
+    invoke-virtual {v0}, Lcom/tsf/shell/f/i/b;->isDecoration()Z
+
+    move-result v1
+
+    if-eqz v1, :check_parent
+
+    return v1
+
+    :check_parent
+    invoke-virtual {v0}, Lcom/censivn/C3DEngine/b/f/i;->parent()Lcom/censivn/C3DEngine/b/f/f;
+
+    move-result-object v0
+
+    instance-of v1, v0, Lcom/censivn/C3DEngine/b/f/i;
+
+    if-eqz v1, :interaction_unlocked
+
+    check-cast v0, Lcom/censivn/C3DEngine/b/f/i;
+
+    goto :check_owner
+
+    :interaction_unlocked
+    const/4 v0, 0x0
+
+    return v0
+.end method
+
 .method public A()Lcom/tsf/shell/f/i/a;
     .locals 1
 
@@ -788,11 +919,15 @@
 .end method
 
 .method public a(Lcom/censivn/C3DEngine/api/element/info/ItemInfo;)V
-    .locals 0
+    .locals 1
 
     .prologue
     .line 579
     iput-object p1, p0, Lcom/tsf/shell/f/i/b;->a:Lcom/censivn/C3DEngine/api/element/info/ItemInfo;
+
+    const/4 v0, 0x0
+
+    iput-object v0, p0, Lcom/tsf/shell/f/i/b;->widgetModel:Lcom/tsf/shell/f/i/c/g;
 
     .line 581
     return-void
@@ -888,6 +1023,17 @@
     .locals 5
 
     .prologue
+    invoke-virtual {p0}, Lcom/tsf/shell/f/i/b;->isDecorationLocked()Z
+
+    move-result v0
+
+    if-eqz v0, :decoration_edit_unlocked
+
+    const/4 v0, 0x0
+
+    return v0
+
+    :decoration_edit_unlocked
     const/4 v1, 0x1
 
     const/4 v0, 0x0
@@ -1198,6 +1344,17 @@
     .locals 6
 
     .prologue
+    invoke-virtual {p0}, Lcom/tsf/shell/f/i/b;->isDecorationLocked()Z
+
+    move-result v0
+
+    if-eqz v0, :decoration_collision_unlocked
+
+    const/4 v0, 0x0
+
+    return v0
+
+    :decoration_collision_unlocked
     const/4 v0, 0x0
 
     .line 302

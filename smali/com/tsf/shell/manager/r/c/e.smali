@@ -793,6 +793,8 @@
     .line 330
     iput v5, v2, Lcom/tsf/shell/f/i/c/g;->d:I
 
+    iput v4, v2, Lcom/tsf/shell/f/i/c/g;->g:I
+
     .line 331
     sget v3, Lcom/tsf/b$i;->widget_photo:I
 

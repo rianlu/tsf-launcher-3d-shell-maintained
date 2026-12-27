@@ -968,6 +968,17 @@
     .locals 1
 
     .prologue
+    invoke-virtual {p0}, Lcom/tsf/shell/f/i/b;->isDecorationLocked()Z
+
+    move-result v0
+
+    if-eqz v0, :collision_unlocked
+
+    const/4 v0, 0x0
+
+    return v0
+
+    :collision_unlocked
     .line 477
     iget-object v0, p0, Lcom/tsf/shell/f/i/b/c/a;->k:Lcom/censivn/C3DEngine/b/f/k;
 

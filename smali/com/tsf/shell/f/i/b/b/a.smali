@@ -507,6 +507,17 @@
     .locals 8
 
     .prologue
+    invoke-virtual {p0}, Lcom/tsf/shell/f/i/b;->isDecorationLocked()Z
+
+    move-result v0
+
+    if-eqz v0, :edit_unlocked
+
+    const/4 v0, 0x0
+
+    return v0
+
+    :edit_unlocked
     const/4 v3, 0x4
 
     const/4 v7, 0x3

@@ -3529,4 +3529,5 @@
     <public type="id" name="upload_wallpaper_view" id="0x7f100206" />
     <public type="id" name="upload_wallpaper" id="0x7f100207" />
     <public type="id" name="wallpaper_store_root" id="0x7f100208" />
+    <public type="string" name="lock_decorations" id="0x7f08036c" />
 </resources>

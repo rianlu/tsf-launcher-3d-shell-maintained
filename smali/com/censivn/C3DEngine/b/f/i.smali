@@ -3141,6 +3141,25 @@
     .locals 4
 
     .prologue
+    instance-of v0, p0, Lcom/tsf/shell/f/i/b;
+
+    if-eqz v0, :decoration_pick_unlocked
+
+    move-object v0, p0
+
+    check-cast v0, Lcom/tsf/shell/f/i/b;
+
+    invoke-virtual {v0}, Lcom/tsf/shell/f/i/b;->isDecorationLocked()Z
+
+    move-result v0
+
+    if-eqz v0, :decoration_pick_unlocked
+
+    const/4 v0, 0x0
+
+    return-object v0
+
+    :decoration_pick_unlocked
     const/4 v1, 0x0
 
     .line 1911
@@ -3214,6 +3233,21 @@
     check-cast v0, Lcom/censivn/C3DEngine/b/f/i;
 
     .line 1935
+    instance-of v3, v0, Lcom/tsf/shell/f/i/b;
+
+    if-eqz v3, :query_decoration_target
+
+    move-object v3, v0
+
+    check-cast v3, Lcom/tsf/shell/f/i/b;
+
+    invoke-virtual {v3}, Lcom/tsf/shell/f/i/b;->isDecorationLocked()Z
+
+    move-result v3
+
+    if-nez v3, :cond_2
+
+    :query_decoration_target
     const/4 v3, 0x0
 
     invoke-virtual {v0, p1, p2, v3}, Lcom/censivn/C3DEngine/b/f/i;->getHittingObjectTarget(FFZ)Lcom/censivn/C3DEngine/b/f/i;
@@ -3284,6 +3318,25 @@
     .locals 4
 
     .prologue
+    instance-of v0, p0, Lcom/tsf/shell/f/i/b;
+
+    if-eqz v0, :decoration_pick_unlocked
+
+    move-object v0, p0
+
+    check-cast v0, Lcom/tsf/shell/f/i/b;
+
+    invoke-virtual {v0}, Lcom/tsf/shell/f/i/b;->isDecorationLocked()Z
+
+    move-result v0
+
+    if-eqz v0, :decoration_pick_unlocked
+
+    const/4 v0, 0x0
+
+    return-object v0
+
+    :decoration_pick_unlocked
     const/4 v1, 0x0
 
     .line 1961
@@ -3382,6 +3435,21 @@
     check-cast v0, Lcom/censivn/C3DEngine/b/f/i;
 
     .line 1985
+    instance-of v3, v0, Lcom/tsf/shell/f/i/b;
+
+    if-eqz v3, :query_decoration_target
+
+    move-object v3, v0
+
+    check-cast v3, Lcom/tsf/shell/f/i/b;
+
+    invoke-virtual {v3}, Lcom/tsf/shell/f/i/b;->isDecorationLocked()Z
+
+    move-result v3
+
+    if-nez v3, :cond_3
+
+    :query_decoration_target
     const/4 v3, 0x0
 
     invoke-virtual {v0, p1, p2, v3}, Lcom/censivn/C3DEngine/b/f/i;->getHittingTarget(FFZ)Lcom/censivn/C3DEngine/b/f/i;
