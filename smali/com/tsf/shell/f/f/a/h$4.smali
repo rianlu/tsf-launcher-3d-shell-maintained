@@ -551,7 +551,7 @@
     :cond_1
     iget-object v0, p0, Lcom/tsf/shell/f/f/a/h$4;->a:Lcom/tsf/shell/f/f/a/h;
 
-    invoke-virtual {v0}, Lcom/tsf/shell/f/f/a/h;->aj()Z
+    invoke-virtual {v0}, Lcom/tsf/shell/f/f/a/h;->openMenuForIconDrag()Z
 
     move-result v0
 
@@ -725,6 +725,10 @@
 
     .line 2621
     :cond_0
+    iget-object v0, p0, Lcom/tsf/shell/f/f/a/h$4;->a:Lcom/tsf/shell/f/f/a/h;
+
+    invoke-virtual {v0}, Lcom/tsf/shell/f/f/a/h;->finishIconDrag()V
+
     iget-object v0, p0, Lcom/tsf/shell/f/f/a/h$4;->a:Lcom/tsf/shell/f/f/a/h;
 
     const/4 v1, 0x0

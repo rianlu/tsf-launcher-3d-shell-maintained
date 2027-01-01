@@ -140,6 +140,8 @@
 
 .field private an:Z
 
+.field private closeMenuAfterIconDrag:Z
+
 .field private ao:Lcom/tsf/shell/manager/n/a$a;
 
 .field private ap:Z
@@ -4345,6 +4347,10 @@
     .prologue
     const/4 v0, 0x1
 
+    const/4 v1, 0x0
+
+    iput-boolean v1, p0, Lcom/tsf/shell/f/f/a/h;->closeMenuAfterIconDrag:Z
+
     .line 260
     iget-boolean v1, p0, Lcom/tsf/shell/f/f/a/h;->an:Z
 
@@ -4402,6 +4408,38 @@
     const/4 v0, 0x0
 
     goto :goto_0
+.end method
+
+.method public openMenuForIconDrag()Z
+    .locals 1
+
+    invoke-virtual {p0}, Lcom/tsf/shell/f/f/a/h;->aj()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_menu_already_open
+
+    iput-boolean v0, p0, Lcom/tsf/shell/f/f/a/h;->closeMenuAfterIconDrag:Z
+
+    :cond_menu_already_open
+    return v0
+.end method
+
+.method public finishIconDrag()V
+    .locals 1
+
+    iget-boolean v0, p0, Lcom/tsf/shell/f/f/a/h;->closeMenuAfterIconDrag:Z
+
+    if-eqz v0, :cond_keep_menu
+
+    const/4 v0, 0x0
+
+    iput-boolean v0, p0, Lcom/tsf/shell/f/f/a/h;->closeMenuAfterIconDrag:Z
+
+    invoke-virtual {p0}, Lcom/tsf/shell/f/f/a/h;->ak()V
+
+    :cond_keep_menu
+    return-void
 .end method
 
 .method public ak()V
